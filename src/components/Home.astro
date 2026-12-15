@@ -1,18 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, SERVICE_ID, ADDRESS, TOPICS } from '../site';
 interface Props { lang: 'en' | 'ro' }
 const { lang } = Astro.props;
 
-const EMAIL = 'hello@vladgriguta.com';
-
 const copy = {
   en: {
-    title: 'Vlad Griguta — ML engineer and consultant',
-    description: 'ML engineer and independent consultant: time series, anomaly detection, computer vision and LLM/RAG in production.',
-    eyebrow: 'ML engineer · Independent consultant · Cluj, Romania',
+    title: 'Vlad Griguta | AI & ML consultant in Cluj-Napoca, Romania',
+    description: 'Independent AI and machine learning consultant based in Cluj-Napoca, Romania. Time series, anomaly detection, computer vision and LLM/RAG in production.',
+    eyebrow: 'AI & ML engineer · Independent consultant · Cluj-Napoca, Romania',
     h1: 'I build ML systems that find the signal in noisy data.',
-    lede: 'Six years shipping production ML in fintech, mapping, defence and telecoms: time series, anomaly detection, computer vision and LLM/RAG. Trained as a physicist (MPhys, CERN research). Currently taking on consulting work.',
+    lede: 'Six years shipping production AI and machine learning in fintech, mapping, defence and telecoms: time series, anomaly detection, computer vision and LLM/RAG. Trained as a physicist (MPhys, CERN research). Currently taking on consulting work.',
     cta: 'Get in touch',
     photoAlt: 'Portrait of Vlad Griguta',
     previously: 'Previously',
@@ -39,15 +38,15 @@ const copy = {
     writingTitle: 'Writing',
     writingSub: 'Analyses I run for myself, charts and method in the open.',
     contactTitle: 'Working together',
-    contactText: 'I help teams take ML models into production: forecasting and anomaly detection on time series, computer vision on mobile devices, and RAG systems evaluated on real data.',
+    contactText: 'I am an independent AI consultant based in Cluj-Napoca, working with teams in Romania and abroad. I help them take ML models into production: forecasting and anomaly detection on time series, computer vision on mobile devices, and RAG systems evaluated on real data.',
     dateLocale: 'en-GB',
   },
   ro: {
-    title: 'Vlad Griguta — inginer ML și consultant',
-    description: 'Inginer ML și consultant independent: serii de timp, detecție de anomalii, computer vision și LLM/RAG în producție.',
-    eyebrow: 'Inginer ML · Consultant independent · Cluj',
+    title: 'Vlad Griguta | Consultant AI și ML în Cluj-Napoca, România',
+    description: 'Consultant independent în inteligență artificială și machine learning, în Cluj-Napoca. Serii de timp, detecție de anomalii, computer vision și LLM/RAG.',
+    eyebrow: 'Inginer AI și ML · Consultant independent · Cluj-Napoca, România',
     h1: 'Construiesc sisteme ML care găsesc semnalul în date zgomotoase.',
-    lede: 'Șase ani de ML în producție, în fintech, cartografie, apărare și telecom: serii de timp, detecție de anomalii, computer vision și LLM/RAG. Fizician de formare (MPhys, cercetare la CERN). Acum lucrez ca consultant.',
+    lede: 'Șase ani de AI și machine learning în producție, în fintech, cartografie, apărare și telecom: serii de timp, detecție de anomalii, computer vision și LLM/RAG. Fizician de formare (MPhys, cercetare la CERN). Acum lucrez ca consultant.',
     cta: 'Scrie-mi',
     photoAlt: 'Portretul lui Vlad Griguta',
     previously: 'Anterior',
@@ -74,7 +73,7 @@ const copy = {
     writingTitle: 'Articole',
     writingSub: 'Analize pe care le fac pentru mine, cu graficele și metoda la vedere.',
     contactTitle: 'Să lucrăm împreună',
-    contactText: 'Ajut echipele să ducă modelele ML în producție: prognoză și detecție de anomalii pe serii de timp, computer vision pe dispozitive mobile și sisteme RAG evaluate pe date reale.',
+    contactText: 'Sunt consultant independent în inteligență artificială, în Cluj-Napoca, și lucrez cu echipe din România și din străinătate. Le ajut să ducă modelele ML în producție: prognoză și detecție de anomalii pe serii de timp, computer vision pe dispozitive mobile și sisteme RAG evaluate pe date reale.',
     dateLocale: 'ro-RO',
   },
 }[lang];
@@ -85,8 +84,42 @@ const posts = (await getCollection('posts', (p) => !p.data.draft && p.data.lang 
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const href = (p) => (p.data.lang === 'ro' ? `/${slug(p)}/` : `/en/${slug(p)}/`);
 const fmt = new Intl.DateTimeFormat(copy.dateLocale, { month: 'short', year: 'numeric' });
+
+// Structured data for the home page: the page is a profile of one person, and that
+// person offers consulting from Cluj-Napoca. No street address or phone on purpose.
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const schema = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: copy.title,
+    description: copy.description,
+    inLanguage: lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': PERSON_ID },
+    mainEntity: { '@id': PERSON_ID },
+  },
+  {
+    '@type': 'ProfessionalService',
+    '@id': SERVICE_ID,
+    name: `${NAME}, AI & ML consulting`,
+    description: copy.description,
+    url: `${SITE}/`,
+    image: `${SITE}/og.png`,
+    email: EMAIL,
+    founder: { '@id': PERSON_ID },
+    address: ADDRESS,
+    areaServed: [
+      { '@type': 'City', name: 'Cluj-Napoca' },
+      { '@type': 'Country', name: 'Romania' },
+    ],
+    knowsAbout: TOPICS,
+    sameAs: [LINKEDIN, GITHUB],
+  },
+];
 ---
-<Base title={copy.title} description={copy.description} lang={lang} alt={lang === 'ro' ? '/' : '/ro/'}>
+<Base title={copy.title} description={copy.description} lang={lang} alt={lang === 'ro' ? '/' : '/ro/'} schema={schema}>
   <main class="home">
     <section class="hero">
       <div class="hero-text">
@@ -95,8 +128,8 @@ const fmt = new Intl.DateTimeFormat(copy.dateLocale, { month: 'short', year: 'nu
         <p class="lede">{copy.lede}</p>
         <div class="cta">
           <a class="btn" href={`mailto:${EMAIL}`}>{copy.cta}</a>
-          <a href="https://www.linkedin.com/in/vlad-marius-griguta">LinkedIn</a>
-          <a href="https://github.com/vladGriguta">GitHub</a>
+          <a href={LINKEDIN}>LinkedIn</a>
+          <a href={GITHUB}>GitHub</a>
         </div>
       </div>
       <picture>
