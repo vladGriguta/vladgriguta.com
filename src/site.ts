@@ -1,0 +1,29 @@
+// Site-wide facts used by the layout, the home page and the structured data (JSON-LD).
+// Change a value here and it changes everywhere.
+export const SITE = 'https://vladgriguta.com';
+export const NAME = 'Vlad Griguta';
+export const EMAIL = 'vlad.griguta@gmail.com';
+export const LINKEDIN = 'https://www.linkedin.com/in/vlad-marius-griguta';
+export const GITHUB = 'https://github.com/vladGriguta';
+
+// Stable ids so every page's structured data points at the same person and site.
+export const PERSON_ID = `${SITE}/#person`;
+export const WEBSITE_ID = `${SITE}/#website`;
+export const SERVICE_ID = `${SITE}/#consulting`;
+
+export const ADDRESS = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Cluj-Napoca',
+  addressRegion: 'Cluj',
+  addressCountry: 'RO',
+};
+
+export const TOPICS = [
+  'Artificial intelligence',
+  'Machine learning',
+  'Time series forecasting',
+  'Anomaly detection',
+  'Computer vision',
+  'Large language models',
+  'Retrieval-augmented generation',
+];
