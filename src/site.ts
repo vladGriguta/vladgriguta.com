@@ -2,7 +2,7 @@
 // Change a value here and it changes everywhere.
 export const SITE = 'https://vladgriguta.com';
 export const NAME = 'Vlad Griguta';
-export const EMAIL = 'vlad.griguta@gmail.com';
+export const EMAIL = 'hello@vladgriguta.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/vlad-marius-griguta';
 export const GITHUB = 'https://github.com/vladGriguta';
 
