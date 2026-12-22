@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Mark from '../components/Mark.astro';
-import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, ADDRESS, TOPICS, contactPath, ANALYTICS_TOKEN } from '../site';
+import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, ADDRESS, TOPICS, contactPath, privacyPath, ANALYTICS_TOKEN } from '../site';
 interface Props {
   title: string;
   description: string;
@@ -134,6 +134,7 @@ const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
         <a href={LINKEDIN} rel="me">LinkedIn</a>
         <a href={GITHUB} rel="me">GitHub</a>
         <a href="/rss.xml">RSS</a>
+        <a href={privacyPath(lang)}>{lang === 'ro' ? 'Confidențialitate' : 'Privacy'}</a>
       </span>
     </footer>
   </div>
