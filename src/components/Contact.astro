@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, LINKEDIN, contactPath } from '../site';
+interface Props { lang: 'en' | 'ro' }
+const { lang } = Astro.props;
+// Contact is its own page so that visits to it can be counted without cookies or click tracking.
+const t = lang === 'ro' ? {
+  title: 'Contact | Vlad Griguta, consultant AI în Cluj-Napoca',
+  description: 'Scrie-i lui Vlad Griguta, consultant AI și machine learning independent în Cluj-Napoca, despre proiectul tău.',
+  h1: 'Povestește-mi despre proiect.',
+  lede: 'Câteva rânduri ajung. Citesc și răspund personal, în română sau în engleză.',
+  open: 'Deschide un e-mail', copy: 'Copiază adresa', copied: 'Adresa a fost copiată',
+  helpTitle: 'Ce mă ajută să știu',
+  help: ['Ce încerci să rezolvi și pentru cine', 'Ce ai deja: date, un prototip, un furnizor', 'Când ai nevoie de rezultat', 'Cum ai dat de mine'],
+  nextTitle: 'Ce urmează',
+  next: 'Îți spun dacă te pot ajuta. Dacă da, vorbim la telefon sau online și primești o propunere scrisă cu ce fac, cât durează și cât costă, înainte să te angajezi la ceva.',
+  subject: 'Proiect AI', linkedin: 'Sau scrie-mi pe LinkedIn',
+} : {
+  title: 'Contact | Vlad Griguta, AI consultant in Cluj-Napoca',
+  description: 'Write to Vlad Griguta, independent AI and machine learning consultant in Cluj-Napoca, Romania, about your project.',
+  h1: 'Tell me about your project.',
+  lede: 'A few lines are enough. I read and answer every message myself, in English or Romanian.',
+  open: 'Open an email', copy: 'Copy the address', copied: 'Address copied',
+  helpTitle: 'What helps me to know',
+  help: ['What you are trying to solve, and for whom', 'What you already have: data, a prototype, a vendor', 'When you need a result', 'How you found me'],
+  nextTitle: 'What happens next',
+  next: 'I tell you whether I can help. If I can, we have a call and you get a written proposal with what I will do, how long it takes and what it costs, before you commit to anything.',
+  subject: 'AI project', linkedin: 'Or message me on LinkedIn',
+};
+const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.help.map((h) => `${h}:\n\n`).join('\n'))}`;
+---
+<Base title={t.title} description={t.description} lang={lang} alt={contactPath(lang === 'ro' ? 'en' : 'ro')}>
+  <main class="service col">
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+    <p class="address"><a href={mailto}>{EMAIL}</a></p>
+    <div class="cta">
+      <a class="btn" href={mailto}>{t.open}</a>
+      <button class="link" type="button" data-copy={EMAIL} data-done={t.copied} aria-live="polite">{t.copy}</button>
+      <a href={LINKEDIN}>{t.linkedin}</a>
+    </div>
+    <h2>{t.helpTitle}</h2>
+    <ul>{t.help.map((h) => <li>{h}</li>)}</ul>
+    <h2>{t.nextTitle}</h2>
+    <p>{t.next}</p>
+  </main>
+  <script is:inline>
+    document.querySelector('[data-copy]').addEventListener('click', function () {
+      var b = this;
+      navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = b.dataset.done; });
+    });
+  </script>
+</Base>

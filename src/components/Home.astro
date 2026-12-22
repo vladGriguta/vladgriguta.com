@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, SERVICE_ID, ADDRESS, TOPICS } from '../site';
+import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, SERVICE_ID, ADDRESS, TOPICS, contactPath } from '../site';
+import { services, servicePath } from '../services';
 interface Props { lang: 'en' | 'ro' }
 const { lang } = Astro.props;
 
@@ -10,11 +11,12 @@ const copy = {
     title: 'Vlad Griguta | AI & ML consultant in Cluj-Napoca, Romania',
     description: 'Independent AI and machine learning consultant based in Cluj-Napoca, Romania. Time series, anomaly detection, computer vision and LLM/RAG in production.',
     eyebrow: 'AI & ML engineer · Independent consultant · Cluj-Napoca, Romania',
-    h1: 'I build ML systems that find the signal in noisy data.',
-    lede: 'Six years shipping production AI and machine learning in fintech, mapping, defence and telecoms: time series, anomaly detection, computer vision and LLM/RAG. Trained as a physicist (MPhys, CERN research). Currently taking on consulting work.',
+    h1: 'I build and fix AI systems that have to work in production.',
+    lede: 'Independent consultant with 7+ years in fintech, mapping, defence and telecoms. I audit RAG systems, put computer vision on phones, and take forecasting models into daily use. Currently taking on new projects.',
     cta: 'Get in touch',
     photoAlt: 'Portrait of Vlad Griguta',
     previously: 'Previously',
+    servicesTitle: 'What I can do for you',
     workTitle: 'Selected work',
     workSub: 'Recent projects.',
     featured: {
@@ -45,11 +47,12 @@ const copy = {
     title: 'Vlad Griguta | Consultant AI și ML în Cluj-Napoca, România',
     description: 'Consultant independent în inteligență artificială și machine learning, în Cluj-Napoca. Serii de timp, detecție de anomalii, computer vision și LLM/RAG.',
     eyebrow: 'Inginer AI și ML · Consultant independent · Cluj-Napoca, România',
-    h1: 'Construiesc sisteme ML care găsesc semnalul în date zgomotoase.',
-    lede: 'Șase ani de AI și machine learning în producție, în fintech, cartografie, apărare și telecom: serii de timp, detecție de anomalii, computer vision și LLM/RAG. Fizician de formare (MPhys, cercetare la CERN). Acum lucrez ca consultant.',
+    h1: 'Construiesc și repar sisteme AI care trebuie să meargă în producție.',
+    lede: 'Consultant independent, cu peste 7 ani în fintech, cartografie, apărare și telecom. Auditez sisteme RAG, pun computer vision pe telefoane și duc modele de prognoză în folosința zilnică. Acum preiau proiecte noi.',
     cta: 'Scrie-mi',
     photoAlt: 'Portretul lui Vlad Griguta',
     previously: 'Anterior',
+    servicesTitle: 'Cu ce te pot ajuta',
     workTitle: 'Proiecte alese',
     workSub: 'Proiecte recente.',
     featured: {
@@ -127,7 +130,7 @@ const schema = [
         <h1>{copy.h1}</h1>
         <p class="lede">{copy.lede}</p>
         <div class="cta">
-          <a class="btn" href={`mailto:${EMAIL}`}>{copy.cta}</a>
+          <a class="btn" href={contactPath(lang)}>{copy.cta}</a>
           <a href={LINKEDIN}>LinkedIn</a>
           <a href={GITHUB}>GitHub</a>
         </div>
@@ -141,6 +144,19 @@ const schema = [
     <section class="col previously" aria-label={copy.previously}>
       <span class="label">{copy.previously}</span>
       <span>Banca Transilvania · Grab · Rinicom · AccessPay · LHCb at CERN · University of Manchester</span>
+    </section>
+
+    <section class="col" id="services">
+      <h2>{copy.servicesTitle}</h2>
+      <div class="work services">
+        {services.map((s) => (
+          <article>
+            <p class="label">{s[lang].card.tag}</p>
+            <h3><a href={servicePath(lang, s[lang].slug)}>{s[lang].card.title}</a></h3>
+            <p>{s[lang].card.text}</p>
+          </article>
+        ))}
+      </div>
     </section>
 
     <section class="col" id="work">
@@ -188,7 +204,7 @@ const schema = [
     <section class="col" id="contact">
       <h2>{copy.contactTitle}</h2>
       <p class="sub big">{copy.contactText}</p>
-      <p class="big"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      <div class="cta"><a class="btn" href={contactPath(lang)}>{copy.cta}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
     </section>
   </main>
 </Base>

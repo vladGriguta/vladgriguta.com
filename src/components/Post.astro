@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render, getCollection } from 'astro:content';
-import { SITE, NAME, PERSON_ID, WEBSITE_ID } from '../site';
+import { SITE, NAME, PERSON_ID, WEBSITE_ID, contactPath } from '../site';
 interface Props { post: CollectionEntry<'posts'> }
 const { post } = Astro.props;
 const { Content } = await render(post);
@@ -40,5 +40,10 @@ const schema = [
       <p class="meta">{fmt.format(post.data.date)}</p>
     </header>
     {plain ? <div class="col"><Content /></div> : <Content />}
+    <aside class="col author">
+      {lang === 'ro'
+        ? <p>Sunt Vlad, consultant AI independent în Cluj-Napoca. Ai la firmă o problemă de date sau de AI? <a href={contactPath(lang)}>Scrie-mi</a> sau vezi <a href="/ro/#services">cu ce te pot ajuta</a>.</p>
+        : <p>I am Vlad, an independent AI consultant in Cluj-Napoca. Do you have a data or AI problem at work? <a href={contactPath(lang)}>Get in touch</a> or see <a href="/#services">what I can do for you</a>.</p>}
+    </aside>
   </article>
 </Base>
