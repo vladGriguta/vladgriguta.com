@@ -36,6 +36,10 @@ Repo-ul e public: ciornele și imaginile încărcate se văd aici înainte să f
 
 Analizele sunt reconstituiri istorice, nu recomandări de investiții.
 
+## Statistici
+
+Cloudflare Web Analytics numără vizitele, fără cookie-uri. Scriptul e în `src/layouts/Base.astro`, iar cifrele se văd în Cloudflare, la Web Analytics. Vizitele la `/contact/` și `/ro/contact/` arată câți oameni vor să scrie.
+
 ## SEO
 
 - Titlul și descrierea fiecărei pagini vin din `Home.astro` (prima pagină) sau din antetul articolului. Titlul e rândul albastru din Google, descrierea e textul de sub el.
