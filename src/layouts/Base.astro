@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Mark from '../components/Mark.astro';
-import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, ADDRESS, TOPICS, contactPath } from '../site';
+import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, ADDRESS, TOPICS, contactPath, ANALYTICS_TOKEN } from '../site';
 interface Props {
   title: string;
   description: string;
@@ -150,5 +150,6 @@ const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
       } catch (e) { root.dataset.theme = next; }
     });
   </script>
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS_TOKEN })}></script>
 </body>
 </html>
