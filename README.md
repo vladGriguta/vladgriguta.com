@@ -40,6 +40,8 @@ Analizele sunt reconstituiri istorice, nu recomandări de investiții.
 
 Cloudflare Web Analytics numără vizitele, fără cookie-uri. Scriptul e în `src/layouts/Base.astro`, iar cifrele se văd în Cloudflare, la Web Analytics. Vizitele la `/contact/` și `/ro/contact/` arată câți oameni vor să scrie.
 
+Pagina de confidențialitate (`src/components/Privacy.astro`) descrie ce face site-ul acum. Dacă adaugi un formular, cookie-uri sau alt serviciu, actualizeaz-o în ambele limbi.
+
 ## SEO
 
 - Titlul și descrierea fiecărei pagini vin din `Home.astro` (prima pagină) sau din antetul articolului. Titlul e rândul albastru din Google, descrierea e textul de sub el.

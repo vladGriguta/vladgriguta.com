@@ -6,6 +6,8 @@ export const EMAIL = 'vlad.griguta@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/vlad-marius-griguta';
 export const GITHUB = 'https://github.com/vladGriguta';
 
+export const privacyPath = (lang: 'en' | 'ro') => (lang === 'ro' ? '/ro/confidentialitate/' : '/privacy/');
+
 // Cloudflare Web Analytics: counts visits without cookies. This id is public by design.
 export const ANALYTICS_TOKEN = '8ec3d164b92f41dda63d73be1c9c01df';
 

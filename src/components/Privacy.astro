@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, privacyPath } from '../site';
+interface Props { lang: 'en' | 'ro' }
+const { lang } = Astro.props;
+// Describes what the site really does. If a form, a new tool or cookies are added, update both languages.
+const title = lang === 'ro' ? 'Confidențialitate | Vlad Griguta' : 'Privacy | Vlad Griguta';
+const description = lang === 'ro'
+  ? 'Ce date se prelucrează când vizitezi vladgriguta.com sau îmi scrii, de ce și ce drepturi ai.'
+  : 'What data is processed when you visit vladgriguta.com or write to me, why, and what rights you have.';
+---
+<Base title={title} description={description} lang={lang} alt={privacyPath(lang === 'ro' ? 'en' : 'ro')}>
+  <main class="service col">
+    {lang === 'ro' ? (
+      <Fragment>
+        <h1>Confidențialitate</h1>
+        <p class="lede">Pe scurt: site-ul nu folosește cookie-uri, nu te urmărește și nu are reclame. Număr vizitele fără să știu cine ești.</p>
+        <p class="meta">Actualizat pe 22 decembrie 2026</p>
+
+        <h2>Cine răspunde de date</h2>
+        <p>Vlad Griguta, consultant independent, Cluj-Napoca, România. Pentru orice întrebare despre date, scrie-mi la <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+
+        <h2>Când vizitezi site-ul</h2>
+        <ul>
+          <li><strong>Găzduire.</strong> Site-ul e găzduit de Cloudflare, care prelucrează adresa IP și date tehnice despre cerere ca să livreze paginile și să le protejeze.</li>
+          <li><strong>Statistici.</strong> Folosesc Cloudflare Web Analytics ca să văd câte vizite are fiecare pagină, de pe ce site-uri și din ce țări vin și cât de repede se încarcă paginile. Nu pune cookie-uri, iar eu văd doar totaluri, nu persoane.</li>
+          <li><strong>Fonturi.</strong> Fonturile se încarcă de la Google Fonts, așa că browserul tău trimite către Google adresa IP și date tehnice despre cerere.</li>
+          <li><strong>Tema.</strong> Dacă schimbi tema luminoasă sau întunecată, alegerea se salvează doar în browserul tău.</li>
+        </ul>
+        <p>Temeiul este interesul meu legitim de a avea un site care funcționează, e sigur și îmi arată ce le e util vizitatorilor.</p>
+
+        <h2>Când îmi scrii</h2>
+        <p>Folosesc adresa ta și ce îmi scrii ca să îți răspund și, dacă e cazul, să pregătesc o ofertă sau să lucrăm împreună. Temeiul sunt pașii făcuți la cererea ta înaintea unui contract sau interesul meu legitim de a răspunde la mesaje. E-mailul meu este la Gmail, deci mesajele trec prin Google. Dacă îmi scrii pe LinkedIn, se aplică și regulile LinkedIn.</p>
+        <p>Păstrez conversația cât e nevoie pentru discuție sau proiect și mai mult doar unde o cere legea, de exemplu pentru facturi. Îmi poți cere oricând să o șterg.</p>
+
+        <h2>Unde ajung datele</h2>
+        <p>Nu vând date și nu le dau mai departe pentru reclame. Cloudflare și Google pot prelucra date și în afara Uniunii Europene. Garanțiile lor sunt descrise în <a href="https://www.cloudflare.com/privacypolicy/">politica Cloudflare</a> și în <a href="https://policies.google.com/privacy?hl=ro">politica Google</a>.</p>
+
+        <h2>Drepturile tale</h2>
+        <p>Poți cere acces la datele tale, corectarea sau ștergerea lor, restricționarea prelucrării sau o copie a lor și te poți opune prelucrării. Scrie-mi la adresa de mai sus. Poți depune și o plângere la <a href="https://www.dataprotection.ro/">ANSPDCP</a>, autoritatea română pentru protecția datelor.</p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <h1>Privacy</h1>
+        <p class="lede">In short: this site uses no cookies, does not track you and has no ads. I count visits without knowing who you are.</p>
+        <p class="meta">Updated 22 December 2026</p>
+
+        <h2>Who is responsible</h2>
+        <p>Vlad Griguta, independent consultant, Cluj-Napoca, Romania. For any question about your data, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+
+        <h2>When you visit the site</h2>
+        <ul>
+          <li><strong>Hosting.</strong> The site is hosted by Cloudflare, which processes your IP address and technical details of the request to deliver the pages and protect them.</li>
+          <li><strong>Statistics.</strong> I use Cloudflare Web Analytics to see how many visits each page gets, which sites and countries they come from, and how fast pages load. It sets no cookies, and I only see totals, not people.</li>
+          <li><strong>Fonts.</strong> The fonts load from Google Fonts, so your browser sends Google your IP address and technical details of the request.</li>
+          <li><strong>Theme.</strong> If you switch between light and dark, your choice is saved only in your own browser.</li>
+        </ul>
+        <p>The legal basis is my legitimate interest in having a site that works, is secure and shows me what visitors find useful.</p>
+
+        <h2>When you write to me</h2>
+        <p>I use your address and what you tell me to reply and, where relevant, to prepare a proposal or work with you. The legal basis is steps taken at your request before a contract, or my legitimate interest in answering messages. My email is with Gmail, so messages pass through Google. If you message me on LinkedIn, LinkedIn's own terms apply too.</p>
+        <p>I keep the conversation for as long as the discussion or project needs it, and longer only where the law requires it, for example for invoices. You can ask me to delete it at any time.</p>
+
+        <h2>Where the data goes</h2>
+        <p>I do not sell data or pass it on for advertising. Cloudflare and Google may process data outside the European Union. Their safeguards are described in <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's policy</a> and <a href="https://policies.google.com/privacy">Google's policy</a>.</p>
+
+        <h2>Your rights</h2>
+        <p>You can ask for access to your data, for it to be corrected, deleted or restricted, or for a copy of it, and you can object to its use. Write to me at the address above. You can also complain to <a href="https://www.dataprotection.ro/">ANSPDCP</a>, the Romanian data protection authority, or to the authority where you live.</p>
+      </Fragment>
+    )}
+  </main>
+</Base>
