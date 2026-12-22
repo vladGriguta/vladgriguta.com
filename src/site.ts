@@ -6,6 +6,8 @@ export const EMAIL = 'vlad.griguta@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/vlad-marius-griguta';
 export const GITHUB = 'https://github.com/vladGriguta';
 
+export const contactPath = (lang: 'en' | 'ro') => (lang === 'ro' ? '/ro/contact/' : '/contact/');
+
 // Stable ids so every page's structured data points at the same person and site.
 export const PERSON_ID = `${SITE}/#person`;
 export const WEBSITE_ID = `${SITE}/#website`;

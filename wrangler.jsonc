@@ -1,6 +1,8 @@
 {
   // Site static servit prin Cloudflare Workers (static assets). Astro generează site-ul în ./dist (npm run build)
   "name": "vladgriguta-com",
+  // Script mic care trimite www. către adresa principală; restul vine din ./dist
+  "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   // Domeniile proprii; zona vladgriguta.com e în același cont Cloudflare, deci DNS-ul se configurează automat la deploy
   "routes": [
@@ -16,6 +18,8 @@
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
