@@ -1,0 +1,71 @@
+---
+title: "What your AI assistant misses in a Word contract"
+description: "Five tools prepared the same contract for an AI assistant. None of them kept all twelve things that a reader sees on the page. My own kept four."
+date: 2027-01-07
+lang: en
+---
+import ContractFacts from '../../../components/charts/ContractFacts.astro';
+
+<div class="col">
+
+The contract says that invoices are due in 45 days. You can see it on the page. The program that prepared the contract for an AI assistant passed on this:
+
+> The Customer pays each invoice within <span style="background: var(--band); border-radius: 3px; padding: 0 1.1em; margin-right: .3em;"></span> days of receiving it.
+
+The number had been typed with Track Changes on, and the program skipped it without a word. An assistant that gets this passage has no way of knowing the payment term.
+
+The program is mine. It is [DocChunker](https://github.com/vladGriguta/DocChunker), an open-source library that cuts Word and PDF files into passages that an assistant can search. Version 0.5.0 fixes this. To see how common the problem is, I also gave the contract to four other tools.
+
+## Twelve things that a reader can see
+
+The contract is a services agreement, built the way law firms do it in Word: numbered clauses, a tracked change, template fields, a footnote, a text box, a long price table. I picked twelve things that someone could ask about.
+
+</div>
+
+<ContractFacts lang="en" />
+
+<div class="col">
+
+These are good tools. Docling and Unstructured read many more formats than mine, and they did well on most points. But each of the five lost something, and nothing in the output says so.
+
+## A cut can turn a sentence around
+
+Clause 1.2 lists what is **not** included in the monthly fee. The list is long, so it gets cut into several passages. In DocChunker 0.4.0, the second one began like this:
+
+> Services: licences for third-party software; hardware and its installation; data entry and data cleaning; translation of documents;
+
+Nothing here says "not included". An assistant that is asked whether the fee covers hardware finds this passage and has every reason to say yes. When a list has to be cut, each piece needs the line that introduces it.
+
+## A footnote can change the date
+
+Clause 3.1 has a footnote: invoices received in December are due on 31 January. Four of the five tools dropped it. The fifth moved it to the end of the document, away from the clause. "45 days" is then the right answer for eleven months of the year.
+
+## Check your own in ten minutes
+
+Take a contract that you know well and run it through the same steps as your assistant. Then read the passages that come out, not the answers. Look for:
+
+- a clause number, next to its text
+- the new value of a tracked change
+- text typed into template fields, such as the names of the parties
+- a footnote, next to the sentence it changes
+- "not included" or "not liable", next to every item of a long list
+- a row from the middle of a long table, with its column names
+
+If a fact is missing from the passages, a better model will not bring it back.
+
+<details>
+<summary>How I tested</summary>
+
+**The contract.** I built it with a script, so that the correct answers are known and anyone can repeat the test. Every one of the twelve facts is visible when the file is opened in Word or LibreOffice.
+
+**The tools.** Docling 2.159.2, Unstructured 0.27.40, MarkItDown 0.1.10 with LangChain's Markdown splitter, LangChain's `Docx2txtLoader` with its recursive splitter, and DocChunker 0.4.0 and 0.5.0. Each was used the way its documentation suggests, with passages of at most 1,000 characters, on 23 December 2026.
+
+**Limits.** This is one document, and I chose the facts. It shows what to look for in your own files. It is not a ranking. I compared Word files only, not PDF.
+
+**A wider check.** I also ran 491 public Word files from the test collections of Apache POI and LibreOffice, and counted how many of the visible words reach the passages: 94.3% with DocChunker 0.4.0, between 97.3% and 97.8% with the other four tools, 99.0% with DocChunker 0.5.0. Some of those files were also used to find bugs in DocChunker, which gives it an advantage.
+
+Scripts and full results are [in the repository](https://github.com/vladGriguta/DocChunker/tree/main/benchmarks).
+
+</details>
+
+</div>

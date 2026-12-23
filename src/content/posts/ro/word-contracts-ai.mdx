@@ -1,0 +1,71 @@
+---
+title: "Ce nu vede asistentul tău AI într-un contract Word"
+description: "Cinci programe au pregătit același contract pentru un asistent AI. Niciunul nu a păstrat toate cele douăsprezece lucruri pe care le vede un om. Al meu a păstrat patru."
+date: 2027-01-07
+lang: ro
+---
+import ContractFacts from '../../../components/charts/ContractFacts.astro';
+
+<div class="col">
+
+Contractul spune că facturile se plătesc în 45 de zile. Se vede pe pagină. Programul care a pregătit contractul pentru un asistent AI a trimis mai departe asta:
+
+> Clientul plătește fiecare factură în termen de <span style="background: var(--band); border-radius: 3px; padding: 0 1.1em; margin-right: .3em;"></span> zile de la primire.
+
+Numărul fusese scris cu modificările urmărite pornite (Track Changes), iar programul l-a sărit fără să spună nimic. Un asistent care primește pasajul acesta nu are de unde să știe termenul de plată.
+
+Programul e al meu. Se numește [DocChunker](https://github.com/vladGriguta/DocChunker) și e o bibliotecă open-source care împarte fișierele Word și PDF în pasaje în care un asistent poate căuta. Versiunea 0.5.0 repară greșeala. Ca să văd cât de răspândită e, am dat contractul și altor patru programe.
+
+## Douăsprezece lucruri pe care un om le vede
+
+E un contract de servicii, făcut cum le fac avocații în Word: clauze numerotate, o modificare urmărită, câmpuri de șablon, o notă de subsol, o casetă de text, un tabel lung de prețuri. Am ales douăsprezece lucruri despre care cineva ar putea întreba. Contractul testat e în engleză; exemplele de aici sunt traduse.
+
+</div>
+
+<ContractFacts lang="ro" />
+
+<div class="col">
+
+Sunt programe bune. Docling și Unstructured citesc mult mai multe formate decât al meu și s-au descurcat bine la cele mai multe puncte. Dar fiecare dintre cele cinci a pierdut ceva, și nimic din rezultat nu te anunță.
+
+## O tăietură poate întoarce sensul
+
+Clauza 1.2 înșiră ce **nu** e inclus în tariful lunar. Lista e lungă, așa că e tăiată în mai multe pasaje. În DocChunker 0.4.0, al doilea începea așa:
+
+> Servicii: licențe pentru programe ale altor firme; echipamente și instalarea lor; introducerea și curățarea datelor; traducerea documentelor;
+
+Nimic de aici nu spune „nu sunt incluse”. Un asistent întrebat dacă tariful acoperă echipamentele găsește pasajul acesta și are toate motivele să răspundă că da. Când o listă trebuie tăiată, fiecare bucată are nevoie de fraza care o introduce.
+
+## O notă de subsol poate schimba data
+
+Clauza 3.1 are o notă de subsol: facturile primite în decembrie se plătesc până pe 31 ianuarie. Patru din cele cinci programe au pierdut-o. Al cincilea a mutat-o la sfârșitul documentului, departe de clauză. „45 de zile” devine astfel răspunsul bun pentru unsprezece luni din an.
+
+## Verifică-l pe al tău în zece minute
+
+Ia un contract pe care îl știi bine și trece-l prin aceiași pași ca asistentul tău. Apoi citește pasajele care ies, nu răspunsurile. Caută:
+
+- un număr de clauză, lângă textul ei
+- valoarea nouă dintr-o modificare urmărită
+- textul scris în câmpurile de șablon, de exemplu numele părților
+- o notă de subsol, lângă fraza pe care o schimbă
+- „nu sunt incluse” sau „nu răspunde”, lângă fiecare punct dintr-o listă lungă
+- un rând din mijlocul unui tabel lung, cu numele coloanelor
+
+Dacă o informație lipsește din pasaje, un model mai bun nu o aduce înapoi.
+
+<details>
+<summary>Cum am testat</summary>
+
+**Contractul.** L-am construit cu un script, ca răspunsurile corecte să fie cunoscute și oricine să poată repeta testul. Toate cele douăsprezece lucruri se văd când deschizi fișierul în Word sau LibreOffice.
+
+**Programele.** Docling 2.159.2, Unstructured 0.27.40, MarkItDown 0.1.10 cu separatorul Markdown din LangChain, `Docx2txtLoader` din LangChain cu separatorul lui recursiv, DocChunker 0.4.0 și 0.5.0. Fiecare a fost folosit așa cum recomandă documentația lui, cu pasaje de cel mult 1.000 de caractere, pe 23 decembrie 2026.
+
+**Limite.** E un singur document, iar punctele le-am ales eu. Arată ce să cauți în fișierele tale. Nu e un clasament. Am comparat doar fișiere Word, nu și PDF.
+
+**O verificare mai largă.** Am trecut prin aceleași programe și 491 de fișiere Word publice, din colecțiile de test Apache POI și LibreOffice, și am numărat câte dintre cuvintele vizibile ajung în pasaje: 94,3% cu DocChunker 0.4.0, între 97,3% și 97,8% cu celelalte patru, 99,0% cu DocChunker 0.5.0. O parte dintre fișiere au fost folosite și ca să găsesc greșeli în DocChunker, ceea ce îl avantajează.
+
+Scripturile și rezultatele complete sunt [în repository](https://github.com/vladGriguta/DocChunker/tree/main/benchmarks).
+
+</details>
+
+</div>
