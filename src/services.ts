@@ -17,6 +17,14 @@ export interface ServiceCopy {
   signs: string[];
   getTitle: string;
   get: [string, string][];
+  /** How the work goes, step by step. Optional: the section shows only when it is filled in. */
+  stepsTitle?: string;
+  steps?: string[];
+  /** Price, duration and what the client has to do. Optional, like the steps. */
+  termsTitle?: string;
+  terms?: [string, string][];
+  /** An example of the result, linked next to the contact button */
+  sample?: { href: string; label: string };
   proofTitle: string;
   proof: [string, string][];
 }
@@ -44,7 +52,23 @@ export const services: Record<Lang, ServiceCopy>[] = [
         ['A test set built from real use', 'Questions your users actually ask, with the correct answers agreed with your experts. It stays with you for later releases.'],
         ['Retrieval and answers measured separately', 'So you know whether the system fails to find the right passage or finds it and still answers wrongly.'],
         ['A ranked list of fixes', 'Each with the failure it addresses, in plain language for management and in enough detail for the engineers.'],
+        ['The same test again after the fixes', 'Included once, within 60 days. You see whether they worked, in numbers.'],
         ['Help with the fixes, if you want it', 'I can implement them with your team, or hand over and leave.'],
+      ],
+      sample: { href: '/sample-rag-audit/', label: 'See a sample report' },
+      stepsTitle: 'How it goes',
+      steps: [
+        'A 30-minute call. You show me the assistant and where it fails. If an audit would not help, I say so.',
+        'You send about 100 questions that people really asked, the documents behind them, and access to a test version.',
+        'I put every question to the assistant, check each answer against the source, and sort the failures by cause.',
+        'You get the report, and an hour in which I take your team through it.',
+        'You fix. I ask the same questions again.',
+      ],
+      termsTitle: 'Time and price',
+      terms: [
+        ['Two weeks', 'From the day I have the questions and access until you hold the report.'],
+        ['From €1,900', 'For one assistant in one language, excluding VAT. You know the exact price before we start.'],
+        ['About three hours from your expert', 'To confirm the correct answers. Nobody can do that part from outside.'],
       ],
       proofTitle: 'Where I have done this',
       proof: [
@@ -71,7 +95,23 @@ export const services: Record<Lang, ServiceCopy>[] = [
         ['Un set de teste din utilizarea reală', 'Întrebări pe care utilizatorii chiar le pun, cu răspunsurile corecte stabilite împreună cu experții tăi. Rămâne la tine pentru versiunile următoare.'],
         ['Regăsirea și răspunsurile, măsurate separat', 'Ca să știi dacă sistemul nu găsește pasajul potrivit sau îl găsește și tot răspunde greșit.'],
         ['O listă de reparații, în ordinea importanței', 'Fiecare cu problema pe care o rezolvă, pe înțelesul managementului și cu destule detalii pentru ingineri.'],
+        ['Același test, repetat după reparații', 'Inclus o dată, în 60 de zile. Vezi în cifre dacă au funcționat.'],
         ['Ajutor la reparații, dacă vrei', 'Le pot implementa împreună cu echipa ta sau predau totul și mă retrag.'],
+      ],
+      sample: { href: '/ro/exemplu-audit-rag/', label: 'Vezi un raport-exemplu' },
+      stepsTitle: 'Cum decurge',
+      steps: [
+        'O discuție de 30 de minute. Îmi arăți asistentul și unde dă greș. Dacă un audit nu ajută, îți spun.',
+        'Îmi trimiți circa 100 de întrebări pe care oamenii chiar le-au pus, documentele din spate și acces la o versiune de test.',
+        'Pun fiecare întrebare, compar răspunsul cu sursa și împart greșelile după cauză.',
+        'Primești raportul și o oră în care îl parcurg cu echipa ta.',
+        'Voi reparați. Eu pun din nou aceleași întrebări.',
+      ],
+      termsTitle: 'Timp și preț',
+      terms: [
+        ['Două săptămâni', 'Din ziua în care am întrebările și accesul, până ai raportul.'],
+        ['De la 1.900 €', 'Pentru un asistent, într-o limbă, fără TVA. Știi prețul exact înainte să începem.'],
+        ['Circa trei ore de la expertul tău', 'Ca să confirme răspunsurile corecte. Partea asta nu o poate face nimeni din afară.'],
       ],
       proofTitle: 'Unde am mai făcut asta',
       proof: [
