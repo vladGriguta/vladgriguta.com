@@ -1,0 +1,80 @@
+---
+// Two keyword searches side by side over an invented set of company rules. Everything runs in the page.
+import rules from '../../data/rules.json';
+import { buildSearch, plain, folded, resultHtml } from '../../scripts/search.js';
+interface Props { lang?: 'ro' | 'en' }
+const { lang = 'ro' } = Astro.props;
+const t = lang === 'ro'
+  ? { title: 'Încearcă: regulamentul unei firme inventate', sub: 'Aceeași formulă de căutare în ambele coloane. În dreapta, diacriticele sunt scoase înainte de comparație. Tăiate sunt cuvintele pe care căutarea nu le găsește nicăieri în regulament.',
+      label: 'Întrebarea ta', a: 'Cuvintele cum sunt scrise', b: 'Fără diacritice', none: 'Nu am găsit nimic.', right: '✓ Pasajul potrivit', wrong: '✗ Nu e pasajul potrivit', gloss: false, more: 'Sau alege una' }
+  : { title: 'Try it: the rules of an invented company', sub: 'The same search formula in both columns. On the right, accents are removed before words are compared. Crossed out are the words that the search cannot find anywhere in the rules.',
+      label: 'Your question, in Romanian', a: 'Words as typed', b: 'Without accents', none: 'Nothing found.', right: '✓ The right passage', wrong: '✗ Not the right passage', gloss: true, more: 'Or pick one' };
+const examples = [
+  { q: 'cate zile fara plata pot sa iau', en: 'how many unpaid days can I take', doc: 'Concediu fără plată' },
+  { q: 'cat e diurna', en: 'how much is the daily allowance', doc: 'Deplasări' },
+  { q: 'ce fac in caz de boala', en: 'what do I do if I am ill', doc: 'Concediu medical' },
+  { q: 'cine plateste amenda la masina', en: 'who pays the fine for the car', doc: 'Mașina de serviciu' },
+  { q: 'cum se platesc orele suplimentare', en: 'how is overtime paid', doc: 'Ore suplimentare' },
+  { q: 'cand se plateste salariul', en: 'when is the salary paid', doc: 'Plata salariului' },
+];
+const first = examples[0];
+const html = { a: resultHtml(first.q, plain, buildSearch(rules, plain), t, first.doc), b: resultHtml(first.q, folded, buildSearch(rules, folded), t, first.doc) };
+---
+<figure class="fig wide card search-demo" data-t={JSON.stringify(t)}>
+  <div class="fig-head"><h3>{t.title}</h3></div>
+  <p class="fig-sub">{t.sub}</p>
+  <label for="demo-q">{t.label}</label>
+  <input id="demo-q" type="text" value={first.q} autocomplete="off" autocapitalize="off" spellcheck="false" lang="ro" maxlength="120" />
+  <p class="more">{t.more}</p>
+  <div class="chips">
+    {examples.map((e) => <button type="button" data-doc={e.doc} data-q={e.q} lang="ro">{e.q}{lang === 'en' && <small lang="en">{e.en}</small>}</button>)}
+  </div>
+  <div class="cols" aria-live="polite">
+    <section><h5>{t.a}</h5><div class="out" data-form="plain" set:html={html.a} /></section>
+    <section><h5>{t.b}</h5><div class="out" data-form="folded" set:html={html.b} /></section>
+  </div>
+</figure>
+<style is:global>
+  .search-demo label { display: block; font-size: 14px; font-weight: 500; margin: 10px 0 4px; }
+  .search-demo input { width: 100%; max-width: 560px; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--plane); border: 1px solid var(--axis); border-radius: 8px; }
+  .search-demo .more { margin: 12px 0 6px; font-size: 14px; color: var(--ink-2); }
+  .search-demo .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .search-demo .chips button { min-height: 36px; padding: 6px 12px; font: inherit; font-size: 14px; line-height: 1.3; text-align: left; color: var(--ink); background: var(--wash); border: 0; border-radius: 8px; cursor: pointer; }
+  .search-demo .chips button:hover { box-shadow: 0 0 0 1px var(--axis); }
+  .search-demo .chips small { display: block; font-size: 12.5px; color: var(--ink-2); }
+  .search-demo .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 20px; }
+  .search-demo section { border-top: 1px solid var(--axis); padding: 12px 0 8px; }
+  .search-demo h5 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+  .search-demo .out p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+  .search-demo .out .words { color: var(--muted); }
+  .search-demo .words b { font-weight: 500; color: var(--ink); }
+  .search-demo .words s { text-decoration-thickness: 1px; }
+  .search-demo h4 { margin: 14px 0 2px; font-size: 16px; font-weight: 600; }
+  .search-demo h4 span { font-weight: 400; color: var(--ink-2); }
+  .search-demo mark { color: inherit; background: color-mix(in srgb, var(--s1) 20%, transparent); border-radius: 3px; padding: 0 1px; }
+  .search-demo .out .gloss { font-size: 14px; color: var(--ink-2); }
+  .search-demo .out .none { margin-top: 14px; font-weight: 500; }
+  .search-demo .out .verdict { font-size: 14px; font-weight: 600; }
+  .search-demo .out .verdict.no { color: var(--ink-2); }
+  @media (max-width: 640px) { .search-demo .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  import rules from '../../data/rules.json';
+  import { buildSearch, plain, folded, resultHtml } from '../../scripts/search.js';
+  const forms = { plain, folded };
+  document.querySelectorAll<HTMLElement>('.search-demo').forEach((fig) => {
+    const t = JSON.parse(fig.dataset.t!);
+    const input = fig.querySelector('input')!;
+    const columns = [...fig.querySelectorAll<HTMLElement>('.out')].map((out) => {
+      const form = forms[out.dataset.form as keyof typeof forms];
+      return { out, form, search: buildSearch(rules, form) };
+    });
+    const show = (question: string, doc?: string) => {
+      for (const c of columns) c.out.innerHTML = resultHtml(question, c.form, c.search, t, doc);
+    };
+    input.addEventListener('input', () => show(input.value));
+    fig.querySelectorAll<HTMLButtonElement>('.chips button').forEach((button) => {
+      button.addEventListener('click', () => { input.value = button.dataset.q!; show(button.dataset.q!, button.dataset.doc); });
+    });
+  });
+</script>

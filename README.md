@@ -14,7 +14,7 @@ npm run build    # generează ./dist
 
 - `src/content/posts/ro|en/*.mdx`: articolele, câte un fișier pe limbă, cu același nume
 - `src/components/charts/`: componentele de grafice folosite în articole
-- `src/scripts/charts.js` și `src/data/*.json`: logica și datele graficelor
+- `src/scripts/charts.js`, `src/scripts/search.js` și `src/data/*.json`: logica și datele graficelor și ale căutării demonstrative
 - `analysis/`: scripturile și datele deschise din care se generează `src/data` (vezi `analysis/README.md`)
 - `src/components/Home.astro`: prima pagină (engleză la `/`, română la `/ro/`), cu textele în ambele limbi
 - `src/services.ts`: textele paginilor de servicii, în ambele limbi (`/services/...` și `/ro/servicii/...`)

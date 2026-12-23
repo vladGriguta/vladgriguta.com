@@ -1,0 +1,96 @@
+---
+title: "Ask your chatbot without accents"
+description: "The same 1,190 questions, typed without accents, got 47% fewer right answers from the same assistant. The fix is a few lines."
+date: 2027-01-12
+lang: en
+---
+import TypedBars from '../../../components/charts/TypedBars.astro';
+import SearchDemo from '../../../components/charts/SearchDemo.astro';
+
+<div class="col">
+
+On a phone, many Romanians type without accents. A person who reads "cate zile fara plata pot sa iau" (how many unpaid days can I take) understands at once. A program that searches documents may not: to it, "plata" and "plată" are two different words. The first means "the payment", the second is part of "fără plată", unpaid.
+
+I wanted to know what this costs. I built a small assistant that searches 216 Romanian texts and quotes the best sentence, or says that it found nothing. Then I asked it the same 1,190 questions, typed in three ways.
+
+</div>
+
+<TypedBars lang="en" />
+
+<div class="col">
+
+Typed properly, the questions got 631 right answers. Without accents, 332. That is 47% fewer, from the same assistant, documents and questions.
+
+Most of the time the assistant did not give a wrong answer. It said "I did not find the answer in the documents". Whoever reads that believes the information is missing and asks a colleague. Nobody reports a fault, so the company never hears of it.
+
+</div>
+
+<SearchDemo lang="en" />
+
+<div class="col">
+
+The examples were picked to show the difference. How often it happens is in the chart above.
+
+## Two letters that look the same
+
+There is a second trap, and you cannot see this one. "Ș" and "ț" exist in two versions: with a comma below, which is correct, and with a cedilla, "ş" and "ţ", left over from the years when fonts did not have the correct Romanian letters. Many old documents still use the cedilla. To a program they are different letters.
+
+With the old letters in the questions, right answers fell from 631 to 496. In practice it is mostly the other way round: the document is old and the question is new. The mismatch is the same.
+
+## Two fixes
+
+**Bring everything to the same form.** Before searching, remove the accents from the documents and from the question. The text that people see stays as it is. After this step, all three ways of typing got the same number of right answers: 644. I expected to lose something, because "peste" (over) and "pește" (fish) become the same word. It did not happen. Even the questions typed properly did slightly better.
+
+**Compare the stems of words.** The last example above fails in both columns: the question says "salariul", the rules say "salariului". A standard step called stemming reduces both to the same stem. With it, right answers rose to 810, however the questions were typed.
+
+In Python, both fit here:
+
+```python
+import re
+import unicodedata
+import snowballstemmer
+
+stem = snowballstemmer.stemmer("romanian").stemWords
+
+def words(text):
+    text = unicodedata.normalize("NFKD", text.lower())
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return stem(re.findall(r"\w+", text))
+```
+
+Use the same function for the documents and for the question. In Elasticsearch, the built-in Romanian analyzer reduces words to their stem but keeps the accents: you need a custom one, with the `asciifolding` filter before the stemmer. In Postgres, the `unaccent` extension removes them.
+
+I tested Romanian. Any language with accents can have the same problem.
+
+## The ten-minute test
+
+My assistant searches by words. Many systems also search by meaning, with embeddings. The loss there may be smaller or larger; I did not measure it. On your own system you can find out quickly:
+
+1. Take 20 questions that it answers well.
+2. Type them without accents and ask again.
+3. Count how many still get the right answer.
+
+If you lose more than two, you have found something that is easy to fix.
+
+The same fault was in [DocChunker](https://github.com/vladGriguta/DocChunker), my open-source library, until version 0.5.0. With questions typed properly it did not show: the right text came first in 88% of cases. Without accents, in 78%.
+
+<details>
+<summary>How I tested</summary>
+
+**Data.** XQuAD, a public set from Google DeepMind, translated into Romanian by professional translators: 240 texts and 1,190 questions with their correct answers. I took every tenth text out of the documents, to see whether the assistant admits that it does not know. For questions about those texts, the right answer is "not found".
+
+**The assistant.** It searches with BM25 and quotes one sentence. It refuses when the best text holds less than half of the words in the question, weighted by how rare they are. The threshold was set in advance and is the same everywhere. There is no language model in it, so anyone who runs the test gets the same numbers.
+
+**Limits.** This is a demonstrator, not a product, and an assistant with a language model may have other percentages. The texts are encyclopedia articles, not procedures or contracts. Answers were graded automatically. The DocChunker figures measure search only, over all 240 texts.
+
+The code is in [this site's repository](https://github.com/vladGriguta/vladgriguta.com/blob/main/analysis/diacritics.py).
+
+</details>
+
+<ul class="sources">
+  <li><a href="https://github.com/google-deepmind/xquad">XQuAD</a>, Google DeepMind, CC BY-SA 4.0</li>
+  <li>Elasticsearch: <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-lang-analyzer.html">language analyzers</a> and the <a href="https://www.elastic.co/docs/reference/text-analysis/analysis-asciifolding-tokenfilter">asciifolding filter</a></li>
+  <li>PostgreSQL: the <a href="https://www.postgresql.org/docs/current/unaccent.html">unaccent extension</a></li>
+</ul>
+
+</div>

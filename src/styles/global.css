@@ -122,6 +122,8 @@ p { margin: 0 0 16px; }
 .article :is(ul, ol) { padding-left: 22px; }
 .article li { margin-bottom: 6px; }
 .article strong { font-weight: 600; }
+.article pre { padding: 14px 16px; border-radius: 8px; font-size: 14px; line-height: 1.55; overflow-x: auto; }
+.article :not(pre) > code { font-size: .92em; background: var(--wash); border-radius: 4px; padding: 1px 4px; }
 .article details { border-top: 1px solid var(--grid); border-bottom: 1px solid var(--grid); padding: 12px 0; margin: 32px 0; font-size: 15px; color: var(--ink-2); }
 .article summary { cursor: pointer; font-weight: 500; color: var(--ink); }
 .article details p:last-child { margin-bottom: 0; }
