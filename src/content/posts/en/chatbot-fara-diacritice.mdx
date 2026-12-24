@@ -1,6 +1,6 @@
 ---
-title: "Ask your chatbot without accents"
-description: "The same 1,190 questions, typed without accents, got 47% fewer right answers from the same assistant. The fix is a few lines."
+title: "Drop the diacritics and a basic search loses 47% of its right answers"
+description: "I put the same 1,190 Romanian questions to the same small assistant, with and without diacritics. Right answers fell from 631 to 332, and the fix is a few lines of preprocessing."
 date: 2027-01-19
 lang: en
 ---
@@ -9,9 +9,9 @@ import SearchDemo from '../../../components/charts/SearchDemo.astro';
 
 <div class="col">
 
-On a phone, many Romanians type without accents. A person who reads "cate zile fara plata pot sa iau" (how many unpaid days can I take) understands at once. A program that searches documents may not: to it, "plata" and "plată" are two different words. The first means "the payment", the second is part of "fără plată", unpaid.
+Many Romanians skip the diacritics when they type on a phone, yet the documents a company assistant searches are usually written with them. To a keyword search "plata" (the payment) and "plată" (as in "fără plată", unpaid) are simply two different words, so "cate zile fara plata pot sa iau", how many unpaid days can I take, may never reach the paragraph that answers it.
 
-I wanted to know what this costs. I built a small assistant that searches 216 Romanian texts and quotes the best sentence, or says that it found nothing. Then I asked it the same 1,190 questions, typed in three ways.
+I wanted a number for this rather than an opinion, so I built a small assistant over 216 Romanian texts, which either quotes the best sentence or says that it found nothing, and asked it the same 1,190 questions typed in three ways.
 
 </div>
 
@@ -19,9 +19,9 @@ I wanted to know what this costs. I built a small assistant that searches 216 Ro
 
 <div class="col">
 
-Typed properly, the questions got 631 right answers. Without accents, 332. That is 47% fewer, from the same assistant, documents and questions.
+With proper diacritics it got 631 right, without them 332, which is 47% fewer from the same assistant, the same documents and the same questions.
 
-Most of the time the assistant did not give a wrong answer. It said "I did not find the answer in the documents". Whoever reads that believes the information is missing and asks a colleague. Nobody reports a fault, so the company never hears of it.
+What makes this hard to notice is that most of the lost answers did not turn into wrong ones. The assistant said "I did not find the answer in the documents", which sounds perfectly reasonable, so I would expect people to assume the information is missing and ask a colleague instead of reporting a bug.
 
 </div>
 
@@ -29,21 +29,17 @@ Most of the time the assistant did not give a wrong answer. It said "I did not f
 
 <div class="col">
 
-The examples were picked to show the difference. How often it happens is in the chart above.
+I picked these examples because they show the difference, so for how often it happens go by the chart above.
 
-## Two letters that look the same
+## The cedilla problem, which you cannot see
 
-There is a second trap, and you cannot see this one. "Ș" and "ț" exist in two versions: with a comma below, which is correct, and with a cedilla, "ş" and "ţ", left over from the years when fonts did not have the correct Romanian letters. Many old documents still use the cedilla. To a program they are different letters.
+"Ș" and "ț" also exist in two versions: the correct one with a comma below, and "ş" and "ţ" with a cedilla, left over from the years when fonts lacked the proper Romanian letters. They look nearly identical on screen, yet they are different characters, and plenty of older documents still carry the cedilla. With the old letters in the questions, right answers fell from 631 to 496. In practice I would expect the reverse, an old document and a newly typed question, but the mismatch is the same.
 
-With the old letters in the questions, right answers fell from 631 to 496. In practice it is mostly the other way round: the document is old and the question is new. The mismatch is the same.
+## What fixes it
 
-## Two fixes
+**Fold the diacritics on both sides.** Strip them from the index and from the query, and leave the text that people see as it is. All three ways of typing then got the same 644 right answers. I expected to pay for this somewhere, because "peste" (over) and "pește" (fish) become the same word, but even the questions typed properly did slightly better than before.
 
-**Bring everything to the same form.** Before searching, remove the accents from the documents and from the question. The text that people see stays as it is. After this step, all three ways of typing got the same number of right answers: 644. I expected to lose something, because "peste" (over) and "pește" (fish) become the same word. It did not happen. Even the questions typed properly did slightly better.
-
-**Compare the stems of words.** The last example above fails in both columns: the question says "salariul", the rules say "salariului". A standard step called stemming reduces both to the same stem. With it, right answers rose to 810, however the questions were typed.
-
-In Python, both fit here:
+**Then add stemming.** The last example in the demo fails in both columns because the question says "salariul" and the rules say "salariului", and folding does nothing for that. Reducing words to their stem took right answers to 810, however the questions were typed, so from my point of view it is worth doing in the same pass:
 
 ```python
 import re
@@ -58,21 +54,17 @@ def words(text):
     return stem(re.findall(r"\w+", text))
 ```
 
-Use the same function for the documents and for the question. In Elasticsearch, the built-in Romanian analyzer reduces words to their stem but keeps the accents: you need a custom one, with the `asciifolding` filter before the stemmer. In Postgres, the `unaccent` extension removes them.
+The one thing to get right is that the documents and the question go through the same function. In Elasticsearch the built-in Romanian analyzer stems but keeps the diacritics, so you need a custom one with the `asciifolding` filter before the stemmer, while in Postgres the `unaccent` extension takes care of folding. I only tested Romanian, but I see no reason why other languages with diacritics would be spared.
 
-I tested Romanian. Any language with accents can have the same problem.
+## Does this apply to embeddings?
 
-## The ten-minute test
-
-My assistant searches by words. Many systems also search by meaning, with embeddings. The loss there may be smaller or larger; I did not measure it. On your own system you can find out quickly:
+I don't know, because I only measured keyword search. Embeddings may lose less or more depending on the model, and I would not trust a guess here when the test on your own system takes ten minutes:
 
 1. Take 20 questions that it answers well.
-2. Type them without accents and ask again.
+2. Type them without diacritics and ask again.
 3. Count how many still get the right answer.
 
-If you lose more than two, you have found something that is easy to fix.
-
-The same fault was in [DocChunker](https://github.com/vladGriguta/DocChunker), my open-source library, until version 0.5.0. With questions typed properly it did not show: the right text came first in 88% of cases. Without accents, in 78%.
+If you lose more than two, I would fix this before touching anything else in retrieval, given how cheap it is. I had the same bug in [DocChunker](https://github.com/vladGriguta/DocChunker), my open source library, until version 0.5.0, and it went unnoticed because the scores on properly typed questions looked fine: the right text came first in 88% of cases, against 78% without diacritics.
 
 <details>
 <summary>How I tested</summary>

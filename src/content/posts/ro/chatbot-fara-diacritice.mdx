@@ -1,6 +1,6 @@
 ---
-title: "Întreabă-ți chatbotul fără diacritice"
-description: "Aceleași 1.190 de întrebări, scrise fără diacritice, au primit cu 47% mai puține răspunsuri bune de la același asistent. Se repară în câteva rânduri."
+title: "Fără diacritice, o căutare simplă pierde 47% din răspunsurile bune"
+description: "Am pus aceleași 1.190 de întrebări aceluiași asistent, cu și fără diacritice. Răspunsurile bune au scăzut de la 631 la 332, iar soluția e un pas de preprocesare de câteva rânduri."
 date: 2027-01-19
 lang: ro
 ---
@@ -9,9 +9,9 @@ import SearchDemo from '../../../components/charts/SearchDemo.astro';
 
 <div class="col">
 
-Pe telefon, mulți dintre noi scriem fără diacritice. Un om care citește „cate zile fara plata pot sa iau” înțelege imediat. Un program care caută în documente, nu neapărat: pentru el, „plata” și „plată” sunt două cuvinte diferite.
+Mulți dintre noi scriem fără diacritice pe telefon, însă documentele în care caută asistentul unei firme sunt de obicei scrise cu ele. Pentru o căutare după cuvinte, „plata” și „plată” sunt pur și simplu două cuvinte diferite, deci „cate zile fara plata pot sa iau” s-ar putea să nu ajungă niciodată la paragraful care răspunde la întrebare.
 
-Am vrut să văd cât costă asta. Am construit un asistent simplu, care caută în 216 texte în română și citează propoziția cea mai potrivită sau spune că nu a găsit nimic. I-am pus aceleași 1.190 de întrebări în trei feluri.
+Voiam o cifră, nu o părere, așa că am construit un asistent simplu peste 216 texte în română, care fie citează propoziția cea mai potrivită, fie spune că nu a găsit nimic, și i-am pus aceleași 1.190 de întrebări scrise în trei feluri.
 
 </div>
 
@@ -19,9 +19,9 @@ Am vrut să văd cât costă asta. Am construit un asistent simplu, care caută 
 
 <div class="col">
 
-Scrise corect, întrebările au primit 631 de răspunsuri bune. Fără diacritice, 332. Cu 47% mai puține, deși asistentul, documentele și întrebările erau aceleași.
+Cu diacritice a răspuns bine la 631, fără diacritice la 332, adică cu 47% mai puțin, cu același asistent, aceleași documente și aceleași întrebări.
 
-De cele mai multe ori, asistentul nu a dat un răspuns greșit. A spus „Nu am găsit răspunsul în documente”. Cine primește mesajul ăsta crede că informația lipsește și întreabă un coleg. Nimeni nu raportează o greșeală, așa că firma nu află.
+E greu de observat, pentru că cele mai multe dintre răspunsurile pierdute nu au devenit răspunsuri greșite. Asistentul a spus „Nu am găsit răspunsul în documente”, ceea ce sună perfect rezonabil, deci m-aș aștepta ca omul să creadă că informația lipsește și să întrebe un coleg, nu să raporteze un bug.
 
 </div>
 
@@ -29,21 +29,17 @@ De cele mai multe ori, asistentul nu a dat un răspuns greșit. A spus „Nu am 
 
 <div class="col">
 
-Exemplele sunt alese ca să se vadă diferența. Cât de des apare ea arată graficul de mai sus.
+Exemplele le-am ales tocmai pentru că arată diferența, deci pentru cât de des apare uită-te la graficul de mai sus.
 
-## Două litere care arată la fel
+## Problema cu sedila, pe care nu o vezi
 
-Mai e o capcană, și pe asta n-o vezi cu ochiul liber. „Ș” și „ț” există în două variante: cu virgulă dedesubt, cele corecte, și cu sedilă, „ş” și „ţ”, rămase din anii în care fonturile nu aveau literele românești corecte. Multe documente vechi le au pe cele cu sedilă. Pentru un program, sunt litere diferite.
+„Ș” și „ț” există și ele în două variante: cele corecte, cu virgulă dedesubt, și „ş” și „ţ” cu sedilă, rămase din anii în care fonturile nu aveau literele românești. Pe ecran arată aproape la fel, însă sunt caractere diferite, iar multe documente mai vechi le au încă pe cele cu sedilă. Cu literele vechi în întrebări, răspunsurile bune au scăzut de la 631 la 496. În practică m-aș aștepta mai degrabă la invers, document vechi și întrebare nouă, dar nepotrivirea e aceeași.
 
-Cu literele vechi în întrebări, răspunsurile bune au scăzut de la 631 la 496. În practică se întâmplă mai ales invers: documentul e vechi și întrebarea e nouă. Nepotrivirea e aceeași.
+## Cum se repară
 
-## Două reparații
+**Scoți diacriticele în ambele părți.** Și din index, și din întrebare, iar textul pe care îl vede omul rămâne neatins. După asta, toate cele trei feluri de a scrie au primit aceleași 644 de răspunsuri bune. Mă așteptam să plătesc undeva pentru asta, pentru că „peste” și „pește” devin același cuvânt, însă până și întrebările scrise corect au mers puțin mai bine decât înainte.
 
-**Adu totul la aceeași formă.** Înainte de căutare, scoate diacriticele și din documente, și din întrebare. Textul pe care îl vede omul rămâne neschimbat. După pasul ăsta, toate cele trei feluri de a scrie au primit același număr de răspunsuri bune: 644. Mă așteptam să pierd ceva, pentru că „peste” și „pește” devin același cuvânt. Nu s-a întâmplat. Și întrebările scrise corect au mers puțin mai bine.
-
-**Compară rădăcina cuvintelor.** Ultimul exemplu de mai sus dă greș în ambele coloane: întrebarea spune „salariul”, regulamentul spune „salariului”. Un pas standard, numit stemming, le reduce pe amândouă la aceeași rădăcină. Cu el, răspunsurile bune au ajuns la 810, oricum erau scrise întrebările.
-
-În Python, amândouă încap aici:
+**Apoi adaugi stemming.** Ultimul exemplu din demo dă greș în ambele coloane pentru că întrebarea spune „salariul”, iar regulamentul „salariului”, și aici degeaba scoți diacriticele. Reducerea cuvintelor la rădăcină a dus răspunsurile bune la 810, oricum erau scrise întrebările, deci din punctul meu de vedere merită făcută în același pas:
 
 ```python
 import re
@@ -58,19 +54,17 @@ def words(text):
     return stem(re.findall(r"\w+", text))
 ```
 
-Aceeași funcție trebuie folosită și pentru documente, și pentru întrebare. În Elasticsearch, analizorul pentru română reduce cuvintele la rădăcină, dar nu scoate diacriticele: ai nevoie de unul propriu, cu filtrul `asciifolding` pus înainte. În Postgres, diacriticele le scoate extensia `unaccent`.
+Important e ca documentele și întrebarea să treacă prin aceeași funcție. În Elasticsearch, analizorul pentru română face stemming, dar păstrează diacriticele, deci ai nevoie de unul propriu, cu filtrul `asciifolding` pus înainte de stemmer, iar în Postgres de diacritice se ocupă extensia `unaccent`.
 
-## Testul de zece minute
+## Dar cu embeddings?
 
-Asistentul meu caută după cuvinte. Multe sisteme caută și după sens, cu embeddings. Acolo pierderea poate fi mai mică sau mai mare; nu am măsurat-o. La sistemul tău o afli repede:
+Nu știu, pentru că am măsurat doar căutarea după cuvinte. Cu embeddings pierderea poate fi mai mică sau mai mare, în funcție de model, și nu m-aș baza pe o presupunere când testul pe sistemul tău durează zece minute:
 
 1. Ia 20 de întrebări la care răspunde bine.
 2. Scrie-le fără diacritice și pune-le din nou.
 3. Numără câte mai primesc răspunsul bun.
 
-Dacă pierzi mai mult de două, ai găsit ceva ușor de reparat.
-
-Aceeași greșeală era și în [DocChunker](https://github.com/vladGriguta/DocChunker), biblioteca mea open-source, până la versiunea 0.5.0. Cu întrebări scrise corect nu se vedea: găsea textul bun din prima în 88% din cazuri. Fără diacritice, în 78%.
+Dacă pierzi mai mult de două, aș repara asta înainte de orice altceva din retrieval, având în vedere cât de puțin costă. Același bug l-am avut și eu în [DocChunker](https://github.com/vladGriguta/DocChunker), biblioteca mea open source, până la versiunea 0.5.0, și a trecut neobservat pentru că scorurile pe întrebări scrise corect arătau bine: textul potrivit ieșea primul în 88% din cazuri, față de 78% fără diacritice.
 
 <details>
 <summary>Cum am testat</summary>
