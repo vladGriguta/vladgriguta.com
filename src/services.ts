@@ -17,6 +17,14 @@ export interface ServiceCopy {
   signs: string[];
   getTitle: string;
   get: [string, string][];
+  /** How the work goes, step by step. Optional: the section shows only when it is filled in. */
+  stepsTitle?: string;
+  steps?: string[];
+  /** Price, duration and what the client has to do. Optional, like the steps. */
+  termsTitle?: string;
+  terms?: [string, string][];
+  /** An example of the result, linked next to the contact button */
+  sample?: { href: string; label: string };
   proofTitle: string;
   proof: [string, string][];
 }
@@ -28,26 +36,47 @@ export const services: Record<Lang, ServiceCopy>[] = [
   {
     en: {
       slug: 'rag-audit',
-      title: 'RAG audit and LLM evaluation, Romania and remote',
-      description: 'Independent audit of your RAG or LLM system on your own documents and real questions. You get measured quality, the causes of wrong answers and a ranked list of fixes.',
-      h1: 'Find out whether your RAG system really works.',
-      lede: 'I test your AI assistant or document search on real questions from your own users, measure how often it gets them right, and show you what to fix first.',
-      card: { tag: 'RAG · LLM evaluation', title: 'RAG audit', text: 'An independent test of your AI assistant or document search on real questions, with the causes of wrong answers and what to fix first.' },
+      title: 'AI agent and assistant testing, Romania and remote',
+      description: 'Independent testing of AI agents and assistants on real questions and tasks. You get measured quality, the causes of failures, a ranked list of fixes and checks you can run again.',
+      h1: 'I test AI agents and assistants before your customers do, and build the checks that keep them working.',
+      lede: 'On a regulatory RAG system, I showed that the vendor\'s metrics were flawed and rebuilt the evaluation on real-world data. The findings changed the client\'s strategy. I do the same for your assistant or agent: I run it on the questions and tasks your users actually bring, because that is where vendor numbers tend to fall apart, and I tell you how often it gets them right and what I would fix first.',
+      card: { tag: 'AI agents · Assistants · RAG', title: 'AI agent and assistant testing', text: 'An independent test of your agent, assistant or document search on real questions and tasks, with the causes of failures and what to fix first.' },
       signsTitle: 'When this helps',
       signs: [
         'A vendor reports high accuracy, but your people do not trust the answers.',
-        'The demo went well and the real documents did not.',
+        'The demo went well, yet it struggles with the questions and documents your people actually have.',
+        'The agent can change something, such as an order or a customer record, and nobody has tested whether it stops when it should.',
+        'Every time the model or the prompt changes, you find out from customers what broke.',
         'You are about to sign, extend or launch, and want an independent opinion first.',
       ],
       getTitle: 'What you get',
       get: [
-        ['A test set built from real use', 'Questions your users actually ask, with the correct answers agreed with your experts. It stays with you for later releases.'],
-        ['Retrieval and answers measured separately', 'So you know whether the system fails to find the right passage or finds it and still answers wrongly.'],
+        ['A test set built from real use', 'Questions and tasks from your own users, with the correct results agreed with your experts. It stays with you, so you can run it before every release and every model change without calling me.'],
+        ['Each step measured separately', 'A single score does not tell you what to fix. For an assistant over documents I separate finding the right passage from answering correctly based on it, and for an agent I check whether it picked the right tool, used it correctly, and stopped or asked when it should have.'],
+        ['Access checked with different users', 'Whether people can get answers from documents or data they are not allowed to see.'],
         ['A ranked list of fixes', 'Each with the failure it addresses, in plain language for management and in enough detail for the engineers.'],
+        ['The same test again after the fixes', 'Included once, within 60 days, so you have numbers on whether the fixes worked and not just my word for it.'],
         ['Help with the fixes, if you want it', 'I can implement them with your team, or hand over and leave.'],
+      ],
+      sample: { href: '/sample-rag-audit/', label: 'See a sample report' },
+      stepsTitle: 'How it goes',
+      steps: [
+        'We start with a 30-minute call in which you show me the assistant and where it fails, and if I think a test would not help, I will tell you.',
+        'You send about 100 questions or tasks that people really brought to it, the documents or systems behind them, and access to a test version.',
+        'I run all of them, check each result against the source and group the failures by cause, because the cause decides what is worth fixing.',
+        'You get the report, and I go through it with your team for an hour.',
+        'Once your fixes are in, I run the same test again.',
+      ],
+      termsTitle: 'Time and price',
+      terms: [
+        ['Two weeks', 'From the day I have the questions or tasks and access until you hold the report.'],
+        ['From €1,900', 'For one assistant or agent in one language, excluding VAT. You know the exact price before we start.'],
+        ['About three hours from your expert', 'To confirm the correct results, which is the one part I cannot do from outside.'],
       ],
       proofTitle: 'Where I have done this',
       proof: [
+        ['A sample test on public data', '1,190 questions in Romanian, put to a small demonstrator. Right answers rose from 28% to 68% after two changes to the search. The full report is linked at the top of this page.'],
+        ['DocChunker, my open-source library', 'I tested how much of a contract survives on its way to an assistant, in five tools including my own, and published the scripts with the results.'],
         ['Regulatory RAG system', "Showed the vendor's metrics were flawed and rebuilt the evaluation on real-world data. The findings changed the client's strategy."],
         ["A bank's internal procedures", 'Built bottom-up hierarchical chunking for long documents. Retrieval recall doubled.'],
         ['Internal knowledge assistant', "RAG over a company's internal documentation, extended with graph-database lookups."],
@@ -55,26 +84,47 @@ export const services: Record<Lang, ServiceCopy>[] = [
     },
     ro: {
       slug: 'audit-rag',
-      title: 'Audit RAG și evaluare LLM pentru companii',
-      description: 'Audit independent pentru sistemul tău RAG sau LLM, pe documentele tale și pe întrebări reale. Afli cât de des răspunde corect, de ce greșește și ce repari întâi.',
-      h1: 'Află dacă sistemul tău RAG chiar funcționează.',
-      lede: 'Testez asistentul AI sau căutarea în documente pe întrebări reale de la oamenii tăi, măsor cât de des răspunde corect și îți arăt ce merită reparat întâi.',
-      card: { tag: 'RAG · Evaluare LLM', title: 'Audit RAG', text: 'Un test independent al asistentului AI sau al căutării în documente, pe întrebări reale, cu motivele pentru care greșește și ce repari întâi.' },
+      title: 'Testare de agenți și asistenți AI pentru companii',
+      description: 'Testare independentă pentru agenți și asistenți AI, pe întrebări și sarcini reale. Afli cât de des reușesc, de ce greșesc, ce repari întâi și rămâi cu teste de rulat din nou.',
+      h1: 'Testez agenții și asistenții AI înaintea clienților tăi și construiesc verificările care îi țin în funcțiune.',
+      lede: 'La un sistem RAG de reglementări am arătat că metricile furnizorului erau greșite și am refăcut evaluarea pe date reale. Concluziile au schimbat strategia clientului. Fac același lucru pentru asistentul sau agentul tău: îl rulez pe întrebările și sarcinile cu care chiar vin utilizatorii, pentru că acolo cifrele furnizorilor tind să nu se mai confirme, și îți spun cât de des reușește și ce aș repara întâi.',
+      card: { tag: 'Agenți AI · Asistenți · RAG', title: 'Testare de agenți și asistenți AI', text: 'Un test independent al agentului, al asistentului sau al căutării în documente, pe întrebări și sarcini reale, cu motivele pentru care greșește și ce repari întâi.' },
       signsTitle: 'Când te ajută',
       signs: [
         'Furnizorul raportează acuratețe mare, dar oamenii tăi nu au încredere în răspunsuri.',
-        'Demo-ul a mers bine, documentele reale nu.',
+        'Demo-ul a mers bine, însă asistentul se încurcă la întrebările și documentele pe care le au de fapt oamenii tăi.',
+        'Agentul poate schimba ceva, cum ar fi o comandă sau datele unui client, și nimeni n-a testat dacă se oprește atunci când trebuie.',
+        'De fiecare dată când se schimbă modelul sau promptul, afli de la clienți ce s-a stricat.',
         'Urmează să semnezi, să prelungești sau să lansezi și vrei întâi o părere independentă.',
       ],
       getTitle: 'Ce primești',
       get: [
-        ['Un set de teste din utilizarea reală', 'Întrebări pe care utilizatorii chiar le pun, cu răspunsurile corecte stabilite împreună cu experții tăi. Rămâne la tine pentru versiunile următoare.'],
-        ['Regăsirea și răspunsurile, măsurate separat', 'Ca să știi dacă sistemul nu găsește pasajul potrivit sau îl găsește și tot răspunde greșit.'],
+        ['Un set de teste din utilizarea reală', 'Întrebări și sarcini de la utilizatorii tăi, cu rezultatele corecte stabilite împreună cu experții tăi. Rămâne la tine, ca să îl poți rula înainte de fiecare versiune și de fiecare schimbare de model fără să mai ai nevoie de mine.'],
+        ['Fiecare pas, măsurat separat', 'Un singur scor nu îți spune ce să repari. La un asistent peste documente separ găsirea pasajului potrivit de răspunsul dat pe baza lui, iar la un agent verific dacă a ales tool-ul potrivit, l-a folosit corect și s-a oprit sau a întrebat când era cazul.'],
+        ['Accesul, verificat cu utilizatori diferiți', 'Dacă cineva poate obține răspunsuri din documente sau date pe care nu are voie să le vadă.'],
         ['O listă de reparații, în ordinea importanței', 'Fiecare cu problema pe care o rezolvă, pe înțelesul managementului și cu destule detalii pentru ingineri.'],
+        ['Același test, repetat după reparații', 'Inclus o dată, în 60 de zile, ca să ai cifre despre cât au ajutat reparațiile, nu doar cuvântul meu.'],
         ['Ajutor la reparații, dacă vrei', 'Le pot implementa împreună cu echipa ta sau predau totul și mă retrag.'],
+      ],
+      sample: { href: '/ro/exemplu-audit-rag/', label: 'Vezi un raport-exemplu' },
+      stepsTitle: 'Cum decurge',
+      steps: [
+        'Începem cu o discuție de 30 de minute în care îmi arăți asistentul și unde dă greș, iar dacă eu cred că un test nu te-ar ajuta, îți spun.',
+        'Îmi trimiți circa 100 de întrebări sau sarcini cu care oamenii chiar au venit, documentele sau sistemele din spate și acces la o versiune de test.',
+        'Le rulez pe toate, compar fiecare rezultat cu sursa și grupez greșelile după cauză, pentru că de ea depinde ce merită reparat.',
+        'Primești raportul și îl parcurg timp de o oră cu echipa ta.',
+        'După ce ați făcut reparațiile, rulez din nou același test.',
+      ],
+      termsTitle: 'Timp și preț',
+      terms: [
+        ['Două săptămâni', 'Din ziua în care am întrebările sau sarcinile și accesul, până ai raportul.'],
+        ['De la 1.900 €', 'Pentru un asistent sau un agent, într-o limbă, fără TVA. Știi prețul exact înainte să începem.'],
+        ['Circa trei ore de la expertul tău', 'Ca să confirme rezultatele corecte, singura parte pe care nu o pot face eu din afară.'],
       ],
       proofTitle: 'Unde am mai făcut asta',
       proof: [
+        ['Un test-exemplu pe date publice', '1.190 de întrebări în română, puse unui mic demonstrator. Răspunsurile corecte au crescut de la 28% la 68% după două schimbări în căutare. Raportul întreg e legat la începutul paginii.'],
+        ['DocChunker, biblioteca mea open source', 'Am testat cât dintr-un contract ajunge până la asistent, în cinci instrumente, inclusiv al meu, și am publicat scripturile împreună cu rezultatele.'],
         ['Sistem RAG de reglementări', 'Am arătat că metricile furnizorului erau greșite și am refăcut evaluarea pe date reale. Concluziile au schimbat strategia clientului.'],
         ['Procedurile interne ale unei bănci', 'Am construit un chunking ierarhic bottom-up pentru documente lungi. Recall-ul la regăsire s-a dublat.'],
         ['Asistent pentru documentația internă', 'RAG peste documentația internă a unei companii, extins cu interogări într-o bază de date de tip graf.'],
