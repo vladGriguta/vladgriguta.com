@@ -92,7 +92,7 @@ img, svg { max-width: 100%; }
 .service { padding-top: 64px; }
 .service > .label { margin-bottom: 18px; }
 .service .lede { margin-bottom: 24px; }
-.service ul { margin: 0; padding-left: 20px; }
+.service :is(ul, ol) { margin: 0; padding-left: 20px; }
 .service li { margin-bottom: 6px; }
 .pairs { margin: 0; }
 .pairs div { border-top: 1px solid var(--grid); padding: 14px 0; }

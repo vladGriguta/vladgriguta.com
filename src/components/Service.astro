@@ -28,13 +28,22 @@ const schema = [{
     <p class="label">{t.by}</p>
     <h1>{s.h1}</h1>
     <p class="lede">{s.lede}</p>
-    <div class="cta"><a class="btn" href={contactPath(lang)}>{t.cta}</a></div>
+    <div class="cta">
+      <a class="btn" href={contactPath(lang)}>{t.cta}</a>
+      {s.sample && <a href={s.sample.href}>{s.sample.label}</a>}
+    </div>
 
     <h2>{s.signsTitle}</h2>
     <ul>{s.signs.map((x) => <li>{x}</li>)}</ul>
 
     <h2>{s.getTitle}</h2>
     <dl class="pairs">{s.get.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+
+    {s.steps && <h2>{s.stepsTitle}</h2>}
+    {s.steps && <ol>{s.steps.map((x) => <li>{x}</li>)}</ol>}
+
+    {s.terms && <h2>{s.termsTitle}</h2>}
+    {s.terms && <dl class="pairs">{s.terms.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
 
     <h2>{s.proofTitle}</h2>
     <dl class="pairs">{s.proof.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>

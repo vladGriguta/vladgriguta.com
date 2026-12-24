@@ -11,6 +11,8 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     // Shows the "not investment advice" note under the article
     disclaimer: z.boolean().default(false),
+    // Closing line: 'testing' links to the AI testing page, 'general' to contact and all services
+    closing: z.enum(['general', 'testing']).default('general'),
   }),
 });
 
