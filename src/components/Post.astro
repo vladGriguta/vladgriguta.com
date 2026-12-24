@@ -3,10 +3,13 @@ import Base from '../layouts/Base.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render, getCollection } from 'astro:content';
 import { SITE, NAME, PERSON_ID, WEBSITE_ID, contactPath } from '../site';
+import { services, servicePath } from '../services';
 interface Props { post: CollectionEntry<'posts'> }
 const { post } = Astro.props;
 const { Content } = await render(post);
 const lang = post.data.lang;
+const testing = post.data.closing === 'testing';
+const testingPath = servicePath(lang, services[0][lang].slug);
 // Plain Markdown posts get the reading column here; MDX posts place it themselves around wide charts.
 const plain = !post.filePath?.endsWith('.mdx');
 const other = (await getCollection('posts', (p) => p.id.split('/').pop() === post.id.split('/').pop() && p.data.lang !== lang))[0];
@@ -41,9 +44,10 @@ const schema = [
     </header>
     {plain ? <div class="col"><Content /></div> : <Content />}
     <aside class="col author">
-      {lang === 'ro'
-        ? <p>Sunt Vlad, consultant AI independent în Cluj-Napoca. Ai la firmă o problemă de date sau de AI? <a href={contactPath(lang)}>Scrie-mi</a> sau vezi <a href="/ro/#services">cu ce te pot ajuta</a>.</p>
-        : <p>I am Vlad, an independent AI consultant in Cluj-Napoca. Do you have a data or AI problem at work? <a href={contactPath(lang)}>Get in touch</a> or see <a href="/#services">what I can do for you</a>.</p>}
+      {testing && lang === 'ro' && <p>Sunt Vlad, consultant AI independent în Cluj-Napoca. Testez asistenți și agenți AI, deci dacă ai unul de care nu ești sigur, vezi <a href={testingPath}>cum lucrez</a> sau <a href={contactPath(lang)}>scrie-mi</a>.</p>}
+      {testing && lang === 'en' && <p>I am Vlad, an independent AI consultant in Cluj-Napoca. I test AI assistants and agents, so if you have one that you're not sure about, have a look at <a href={testingPath}>how I do it</a> or <a href={contactPath(lang)}>get in touch</a>.</p>}
+      {!testing && lang === 'ro' && <p>Sunt Vlad, consultant AI independent în Cluj-Napoca. Ai la firmă o problemă de date sau de AI? <a href={contactPath(lang)}>Scrie-mi</a> sau vezi <a href="/ro/#services">cu ce te pot ajuta</a>.</p>}
+      {!testing && lang === 'en' && <p>I am Vlad, an independent AI consultant in Cluj-Napoca. Do you have a data or AI problem at work? <a href={contactPath(lang)}>Get in touch</a> or see <a href="/#services">what I can do for you</a>.</p>}
     </aside>
   </article>
 </Base>
