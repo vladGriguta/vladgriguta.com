@@ -1,6 +1,6 @@
 ---
-title: "What your AI assistant misses in a Word contract"
-description: "Five tools prepared the same contract for an AI assistant. None of them kept all twelve things that a reader sees on the page. My own kept four."
+title: "Before you change the model, read your chunks"
+description: "I ran one Word contract through five document parsers and checked twelve facts a reader can see. None kept all twelve, and my own library kept the fewest."
 date: 2027-01-12
 lang: en
 ---
@@ -8,17 +8,15 @@ import ContractFacts from '../../../components/charts/ContractFacts.astro';
 
 <div class="col">
 
-The contract says that invoices are due in 45 days. You can see it on the page. The program that prepared the contract for an AI assistant passed on this:
+When an assistant gets a contract wrong, the usual reflex is to change the prompt or the model. I would read the chunks first, because in my own library the answer was sometimes gone long before the model got involved. DocChunker 0.4.0, the open source library I maintain for splitting Word and PDF files, skipped any text typed with Track Changes on. In my test contract invoices are due in 45 days, and this is what reached the index:
 
 > The Customer pays each invoice within <span style="background: var(--band); border-radius: 3px; padding: 0 1.1em; margin-right: .3em;"></span> days of receiving it.
 
-The number had been typed with Track Changes on, and the program skipped it without a word. An assistant that gets this passage has no way of knowing the payment term.
+No model can recover from that, however good it is, and nothing in the output warned that a number had been dropped. [Version 0.5.0](https://github.com/vladGriguta/DocChunker) fixes it, yet I also wanted to know whether this was only my bug or something to expect from any parser, so I put the same contract through Docling, Unstructured, MarkItDown and LangChain's docx2txt loader.
 
-The program is mine. It is [DocChunker](https://github.com/vladGriguta/DocChunker), an open-source library that cuts Word and PDF files into passages that an assistant can search. Version 0.5.0 fixes this. To see how common the problem is, I also gave the contract to four other tools.
+## None of the five kept all twelve facts
 
-## Twelve things that a reader can see
-
-The contract is a services agreement, built the way law firms do it in Word: numbered clauses, a tracked change, template fields, a footnote, a text box, a long price table. I picked twelve things that someone could ask about.
+The contract is a services agreement with the things lawyers actually use in Word: numbered clauses, a tracked change, template fields, a footnote, a text box and a price table too long for one chunk. I picked twelve facts that someone could ask about, and I count one as kept only if the words needed for the answer end up together in the same chunk, given that a chunk is all the retriever can hand to the model.
 
 </div>
 
@@ -26,43 +24,41 @@ The contract is a services agreement, built the way law firms do it in Word: num
 
 <div class="col">
 
-These are good tools. Docling and Unstructured read many more formats than mine, and they did well on most points. But each of the five lost something, and nothing in the output says so.
+To be fair to the others, Docling and Unstructured kept 10 out of 12 against 4 for my 0.4.0, and they read far more formats than DocChunker does. The 12 out of 12 for 0.5.0 deserves some suspicion too, since I chose the facts and I maintain the library. What I take from the table is that the tracked change was my bug alone, whereas the footnote was lost by all five, and that whatever a tool lost, it lost without a warning.
 
-## A cut can turn a sentence around
+## The worst losses still read well
 
-Clause 1.2 lists what is **not** included in the monthly fee. The list is long, so it gets cut into several passages. In DocChunker 0.4.0, the second one began like this:
+A gap before "days" at least looks wrong to anyone who opens the chunk. Clause 1.2 is harder to catch: it lists what is **not** included in the monthly fee, the list is too long for one chunk, and in 0.4.0 the second chunk started like this:
 
 > Services: licences for third-party software; hardware and its installation; data entry and data cleaning; translation of documents;
 
-Nothing here says "not included". An assistant that is asked whether the fee covers hardware finds this passage and has every reason to say yes. When a list has to be cut, each piece needs the line that introduces it.
+The text is intact, except that "not included" stayed behind in the previous chunk. Ask whether the fee covers hardware and an assistant that retrieves this one has every reason to say yes, with the contract itself as its source. If a list has to be split, the line that introduces it has to be repeated in every piece, otherwise you have indexed the opposite of what the contract says.
 
-## A footnote can change the date
+The footnote on clause 3.1 does similar damage. It says that invoices received in December are due on 31 January, and four of the five tools dropped it, while the fifth moved it to the end of the document, away from the clause it changes. "45 days" is then correct for eleven months of the year, so a test question about payment terms will most likely pass.
 
-Clause 3.1 has a footnote: invoices received in December are due on 31 January. Four of the five tools dropped it. The fifth moved it to the end of the document, away from the clause. "45 days" is then the right answer for eleven months of the year.
+## What I would check first
 
-## Check your own in ten minutes
+Take a contract you know well, run it through your own pipeline and read the chunks instead of the answers. Ten minutes are enough to look for these:
 
-Take a contract that you know well and run it through the same steps as your assistant. Then read the passages that come out, not the answers. Look for:
-
-- a clause number, next to its text
+- a clause number that got separated from its text
 - the new value of a tracked change
 - text typed into template fields, such as the names of the parties
-- a footnote, next to the sentence it changes
-- "not included" or "not liable", next to every item of a long list
-- a row from the middle of a long table, with its column names
+- a footnote that is no longer next to the sentence it changes
+- items of a long list that lost their "not included" or "not liable"
+- a row from the middle of a long table, without its column names
 
-If a fact is missing from the passages, a better model will not bring it back.
+If you only evaluate the final answers, you will find out that something is wrong, but not that the fact was missing before retrieval even started, and you can spend a lot of time on prompts and models that were never the problem.
 
 <details>
 <summary>How I tested</summary>
 
 **The contract.** I built it with a script, so that the correct answers are known and anyone can repeat the test. Every one of the twelve facts is visible when the file is opened in Word or LibreOffice.
 
-**The tools.** Docling 2.159.2, Unstructured 0.27.40, MarkItDown 0.1.10 with LangChain's Markdown splitter, LangChain's `Docx2txtLoader` with its recursive splitter, and DocChunker 0.4.0 and 0.5.0. Each was used the way its documentation suggests, with passages of at most 1,000 characters, on 23 December 2026.
+**The tools.** Docling 2.159.2, Unstructured 0.27.40, MarkItDown 0.1.10 with LangChain's Markdown splitter, LangChain's `Docx2txtLoader` with its recursive splitter, and DocChunker 0.4.0 and 0.5.0. Each was used the way its documentation suggests, with chunks of at most 1,000 characters, on 23 December 2026.
 
-**Limits.** This is one document, and I chose the facts. It shows what to look for in your own files. It is not a ranking. I compared Word files only, not PDF.
+**Limits.** This is one document, and I chose the facts. It shows what to look for in your own files, and should not be read as a ranking. I compared Word files only, not PDF.
 
-**A wider check.** I also ran 491 public Word files from the test collections of Apache POI and LibreOffice, and counted how many of the visible words reach the passages: 94.3% with DocChunker 0.4.0, between 97.3% and 97.8% with the other four tools, 99.0% with DocChunker 0.5.0. Some of those files were also used to find bugs in DocChunker, which gives it an advantage.
+**A wider check.** I also ran 491 public Word files from the test collections of Apache POI and LibreOffice, and counted how many of the visible words reach the chunks: 94.3% with DocChunker 0.4.0, between 97.3% and 97.8% with the other four tools, 99.0% with DocChunker 0.5.0. Some of those files were also used to find bugs in DocChunker, which gives it an advantage.
 
 Scripts and full results are [in the repository](https://github.com/vladGriguta/DocChunker/tree/main/benchmarks).
 

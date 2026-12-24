@@ -5,8 +5,8 @@ import D from '../../data/contract-facts.json';
 interface Props { lang?: 'ro' | 'en' }
 const { lang = 'ro' } = Astro.props;
 const t = lang === 'ro'
-  ? { title: 'Ce rămâne din contract', sub: 'Bifat: cuvintele de care ai nevoie pentru răspuns stau împreună într-un pasaj. Liniuță: lipsesc sau au ajuns în pasaje diferite.', fact: 'În contract', yes: 'păstrat', no: 'pierdut', total: 'Din 12' }
-  : { title: 'What is left of the contract', sub: 'Tick: the words needed for the answer stand together in one passage. Dash: they are missing or ended up in different passages.', fact: 'In the contract', yes: 'kept', no: 'lost', total: 'Out of 12' };
+  ? { title: 'Ce rămâne din contract', sub: 'Bifat: cuvintele de care ai nevoie pentru răspuns stau împreună într-un singur chunk. Liniuță: lipsesc sau au ajuns în chunk-uri diferite.', fact: 'În contract', yes: 'păstrat', no: 'pierdut', total: 'Din 12' }
+  : { title: 'What is left of the contract', sub: 'Tick: the words needed for the answer stand together in one chunk. Dash: they are missing or ended up in different chunks.', fact: 'In the contract', yes: 'kept', no: 'lost', total: 'Out of 12' };
 const totals = D.tools.map((_, i) => D.facts.reduce((n, f) => n + f.kept[i], 0));
 ---
 <figure class="fig wide card contract-facts">
@@ -31,6 +31,7 @@ const totals = D.tools.map((_, i) => D.facts.reduce((n, f) => n + f.kept[i], 0))
   th span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
   .no { color: var(--muted); }
   tfoot td { font-weight: 600; border-bottom: 0; }
+  .tbl-wrap { position: relative; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 640px) {
     th:first-child, td:first-child { position: sticky; left: 0; background: var(--surface); min-width: 132px; }
