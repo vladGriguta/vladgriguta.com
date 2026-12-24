@@ -1,0 +1,39 @@
+---
+// Which facts from one contract each tool keeps findable. Data: src/data/contract-facts.json,
+// from benchmarks/contract.py in the DocChunker repository.
+import D from '../../data/contract-facts.json';
+interface Props { lang?: 'ro' | 'en' }
+const { lang = 'ro' } = Astro.props;
+const t = lang === 'ro'
+  ? { title: 'Ce rămâne din contract', sub: 'Bifat: cuvintele de care ai nevoie pentru răspuns stau împreună într-un singur chunk. Liniuță: lipsesc sau au ajuns în chunk-uri diferite.', fact: 'În contract', yes: 'păstrat', no: 'pierdut', total: 'Din 12' }
+  : { title: 'What is left of the contract', sub: 'Tick: the words needed for the answer stand together in one chunk. Dash: they are missing or ended up in different chunks.', fact: 'In the contract', yes: 'kept', no: 'lost', total: 'Out of 12' };
+const totals = D.tools.map((_, i) => D.facts.reduce((n, f) => n + f.kept[i], 0));
+---
+<figure class="fig wide card contract-facts">
+  <div class="fig-head"><h3>{t.title}</h3></div>
+  <p class="fig-sub">{t.sub}</p>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label={t.title}>
+    <table>
+      <thead><tr><th>{t.fact}</th>{D.tools.map(([name, version], i) => <th class:list={{ sep: i === 4 }}>{name}<span>{version}</span></th>)}</tr></thead>
+      <tbody>
+        {D.facts.map((f) => (
+          <tr><td>{f[lang]}</td>{f.kept.map((k, i) => <td class:list={{ sep: i === 4, no: !k }}><span aria-hidden="true">{k ? '✓' : '–'}</span><span class="sr">{k ? t.yes : t.no}</span></td>)}</tr>
+        ))}
+      </tbody>
+      <tfoot><tr><td>{t.total}</td>{totals.map((n, i) => <td class:list={{ sep: i === 4 }}>{n}</td>)}</tr></tfoot>
+    </table>
+  </div>
+</figure>
+<style>
+  th, td { text-align: center; }
+  th:first-child, td:first-child { text-align: left; }
+  td { font-size: 14px; }
+  th span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .no { color: var(--muted); }
+  tfoot td { font-weight: 600; border-bottom: 0; }
+  .tbl-wrap { position: relative; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 640px) {
+    th:first-child, td:first-child { position: sticky; left: 0; background: var(--surface); min-width: 132px; }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+title: "Înainte să schimbi modelul, citește chunk-urile"
+description: "Am trecut același contract Word prin cinci parsere și am verificat douăsprezece informații pe care un om le vede pe pagină. Niciunul nu le-a păstrat pe toate, iar biblioteca mea a păstrat cele mai puține."
+date: 2026-12-24
+lang: ro
+---
+import ContractFacts from '../../../components/charts/ContractFacts.astro';
+
+<div class="col">
+
+Când un asistent AI greșește la un contract, primul reflex e să schimbi promptul sau modelul. Eu aș citi mai întâi chunk-urile, pentru că în propria mea bibliotecă răspunsul dispărea uneori cu mult înainte să ajungă la model. DocChunker 0.4.0, biblioteca open source pe care o întrețin pentru împărțirea fișierelor Word și PDF, sărea peste orice text scris cu Track Changes pornit. În contractul meu de test facturile se plătesc în 45 de zile, iar în index a ajuns asta:
+
+> Clientul plătește fiecare factură în termen de <span style="background: var(--band); border-radius: 3px; padding: 0 1.1em; margin-right: .3em;"></span> zile de la primire.
+
+De aici niciun model nu mai are ce să recupereze, oricât de bun ar fi, și nimic din output nu te avertiza că lipsește un număr. [Versiunea 0.5.0](https://github.com/vladGriguta/DocChunker) repară problema, însă voiam să știu și dacă e doar bug-ul meu sau ceva la care să te aștepți de la orice parser, așa că am trecut același contract prin Docling, Unstructured, MarkItDown și loader-ul docx2txt din LangChain.
+
+## Niciunul din cinci nu a păstrat tot
+
+E un contract de servicii cu lucrurile pe care avocații chiar le folosesc în Word: clauze numerotate, o modificare urmărită, câmpuri de șablon, o notă de subsol, o casetă de text și un tabel de prețuri prea lung pentru un singur chunk. Am ales douăsprezece informații despre care ar putea întreba cineva și consider că una e păstrată doar dacă toate cuvintele necesare pentru răspuns ajung în același chunk, pentru că practic doar atât îi poate da retrieval-ul modelului. Contractul e în engleză, iar exemplele de aici sunt traduse.
+
+</div>
+
+<ContractFacts lang="ro" />
+
+<div class="col">
+
+Ca să fiu corect cu celelalte, Docling și Unstructured au păstrat 10 din 12, față de 4 la versiunea mea 0.4.0, și citesc mult mai multe formate decât DocChunker. Nici scorul de 12 din 12 al versiunii 0.5.0 nu trebuie luat ca atare, din moment ce eu am ales informațiile și tot eu întrețin biblioteca. Ce rețin din tabel e că modificarea urmărită era doar bug-ul meu, în schimb nota de subsol au pierdut-o toate cinci, și că, orice ar fi pierdut un program, a pierdut fără niciun avertisment.
+
+## Cele mai grave pierderi arată bine la citire
+
+Un gol înainte de „zile” măcar sare în ochi dacă deschizi chunk-ul. Clauza 1.2 e mai greu de prins: înșiră ce **nu** e inclus în tariful lunar, lista nu încape într-un singur chunk, iar în 0.4.0 al doilea începea așa:
+
+> Servicii: licențe pentru programe ale altor firme; echipamente și instalarea lor; introducerea și curățarea datelor; traducerea documentelor;
+
+Textul e întreg, doar că „nu sunt incluse” a rămas în chunk-ul dinainte. Dacă întrebi asistentul dacă tariful acoperă echipamentele și el găsește bucata asta, are toate motivele să spună că da, cu contractul drept sursă. Când o listă trebuie tăiată, fraza care o introduce trebuie repetată în fiecare bucată, altfel ai indexat exact opusul a ceea ce scrie în contract.
+
+Nota de subsol de la clauza 3.1 face pagube asemănătoare. Spune că facturile primite în decembrie se plătesc până pe 31 ianuarie, iar patru din cele cinci programe au pierdut-o, în timp ce al cincilea a mutat-o la sfârșitul documentului, departe de clauza pe care o modifică. „45 de zile” rămâne astfel corect unsprezece luni pe an, deci o întrebare de test despre termenul de plată cel mai probabil trece.
+
+## Ce aș verifica prima dată
+
+Ia un contract pe care îl știi bine, trece-l prin pipeline-ul tău și citește chunk-urile în locul răspunsurilor. Zece minute ajung ca să cauți:
+
+- un număr de clauză despărțit de textul ei
+- valoarea nouă dintr-o modificare urmărită
+- textul scris în câmpurile de șablon, de exemplu numele părților
+- o notă de subsol care nu mai e lângă fraza pe care o modifică
+- puncte dintr-o listă lungă care au pierdut „nu sunt incluse” sau „nu răspunde”
+- un rând din mijlocul unui tabel lung, rămas fără numele coloanelor
+
+Dacă evaluezi doar răspunsurile finale, afli că ceva nu merge, dar nu și că informația lipsea dinainte de retrieval, și poți pierde mult timp cu prompturi și modele care nu au fost niciodată problema.
+
+<details>
+<summary>Cum am testat</summary>
+
+**Contractul.** L-am construit cu un script, ca răspunsurile corecte să fie cunoscute și oricine să poată repeta testul. Toate cele douăsprezece lucruri se văd când deschizi fișierul în Word sau LibreOffice.
+
+**Programele.** Docling 2.159.2, Unstructured 0.27.40, MarkItDown 0.1.10 cu separatorul Markdown din LangChain, `Docx2txtLoader` din LangChain cu separatorul lui recursiv, DocChunker 0.4.0 și 0.5.0. Fiecare a fost folosit așa cum recomandă documentația lui, cu chunk-uri de cel mult 1.000 de caractere, pe 23 decembrie 2026.
+
+**Limite.** E un singur document, iar punctele le-am ales eu. Arată ce să cauți în fișierele tale și nu trebuie citit ca un clasament. Am comparat doar fișiere Word, nu și PDF.
+
+**O verificare mai largă.** Am trecut prin aceleași programe și 491 de fișiere Word publice, din colecțiile de test Apache POI și LibreOffice, și am numărat câte dintre cuvintele vizibile ajung în chunk-uri: 94,3% cu DocChunker 0.4.0, între 97,3% și 97,8% cu celelalte patru, 99,0% cu DocChunker 0.5.0. O parte dintre fișiere au fost folosite și ca să găsesc greșeli în DocChunker, ceea ce îl avantajează.
+
+Scripturile și rezultatele complete sunt [în repository](https://github.com/vladGriguta/DocChunker/tree/main/benchmarks).
+
+</details>
+
+</div>

@@ -1,0 +1,24 @@
+{
+  "tools": [
+    ["Docling", "2.159"],
+    ["Unstructured", "0.27.40"],
+    ["MarkItDown", "0.1.10"],
+    ["LangChain", "docx2txt"],
+    ["DocChunker", "0.4.0"],
+    ["DocChunker", "0.5.0"]
+  ],
+  "facts": [
+    { "en": "Clause number next to its text (6.3)", "ro": "Numărul clauzei lângă textul ei (6.3)", "kept": [1, 1, 0, 0, 0, 1] },
+    { "en": "Section title next to its text", "ro": "Titlul secțiunii lângă text", "kept": [1, 1, 1, 1, 1, 1] },
+    { "en": "“Not included” next to every item of its list", "ro": "„Nu sunt incluse” lângă fiecare punct din listă", "kept": [1, 1, 1, 1, 0, 1] },
+    { "en": "The same, for a longer clause that had to be cut", "ro": "La fel, la o clauză mai lungă, care a trebuit tăiată", "kept": [1, 1, 1, 0, 0, 1] },
+    { "en": "Price from the table, with its column names", "ro": "Prețul din tabel, cu numele coloanelor", "kept": [1, 0, 0, 0, 1, 1] },
+    { "en": "Text typed into a template field", "ro": "Textul scris într-un câmp de șablon", "kept": [1, 1, 1, 1, 0, 1] },
+    { "en": "New value of a tracked change", "ro": "Valoarea nouă dintr-o modificare urmărită", "kept": [1, 1, 1, 1, 0, 1] },
+    { "en": "Old value of a tracked change is gone", "ro": "Valoarea veche nu mai apare", "kept": [1, 1, 1, 1, 1, 1] },
+    { "en": "Footnote next to the sentence it changes", "ro": "Nota de subsol lângă fraza pe care o schimbă", "kept": [0, 0, 0, 0, 0, 1] },
+    { "en": "Text box", "ro": "Caseta de text", "kept": [1, 1, 1, 1, 0, 1] },
+    { "en": "Table inside a table cell", "ro": "Tabelul din celula altui tabel", "kept": [1, 1, 1, 1, 0, 1] },
+    { "en": "Title with nothing under it", "ro": "Titlul fără text dedesubt", "kept": [0, 1, 1, 1, 1, 1] }
+  ]
+}
