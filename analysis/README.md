@@ -15,3 +15,12 @@ python3 analysis/build.py && python3 analysis/export.py
 | randamentele fondurilor (în `build.py`) | Randamente pe an calendaristic publicate de iShares pe paginile fondurilor IS3S, IS3Q și iShares MSCI ACWI, citite pe 9 noiembrie 2026. |
 
 Pentru actualizare: descarcă din nou fișierele CSV de pe pagina French, extrage coloanele de mai sus și rulează cele două scripturi.
+
+# Testul din spatele articolului „Întreabă-ți chatbotul fără diacritice”
+
+```bash
+pip install snowballstemmer
+python3 analysis/diacritics.py
+```
+
+Descarcă XQuAD în română (Google DeepMind, CC BY-SA 4.0) la prima rulare, pune cele 1.190 de întrebări în trei feluri și scrie `src/data/diacritics.json`. Nu folosește un model de limbaj, deci dă de fiecare dată aceleași cifre.

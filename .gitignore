@@ -3,3 +3,4 @@ node_modules/
 .DS_Store
 dist/
 .astro/
+analysis/data/xquad.ro.json
