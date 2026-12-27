@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING_URL, callPath, contactPath, privacyPath } from '../site';
+interface Props { lang: 'en' | 'ro' }
+const { lang } = Astro.props;
+// Links to the Google Calendar booking page instead of embedding it, because an embed would
+// bring Google's cookies to this site. The hours live in Google Calendar only.
+const t = lang === 'ro' ? {
+  title: 'Programează o discuție | Vlad Griguta',
+  description: 'Alege o oră pentru o discuție de 30 de minute cu Vlad Griguta, consultant AI independent în Cluj-Napoca, în română sau în engleză.',
+  h1: 'Alege o oră și vorbim 30 de minute.',
+  lede: 'Vorbim pe Google Meet, în română sau în engleză. Îmi spui la ce lucrezi și unde te-ai blocat, iar eu îți spun dacă te pot ajuta și ce aș încerca întâi.',
+  cta: 'Vezi orele libere', write: 'Sau scrie-mi',
+  beforeTitle: 'Înainte de discuție',
+  before: [
+    'Scrie în formular, într-o frază, despre ce e vorba, ca să mă pot uita dinainte.',
+    'Dacă ai un asistent sau un agent care greșește, două-trei exemple de răspunsuri proaste ajută mai mult decât o prezentare.',
+    'Nu trimite date confidențiale în formular. Dacă trebuie să le văd, stabilim în discuție cum.',
+  ],
+  howTitle: 'Cum funcționează',
+  how: 'Calendarul se deschide într-o pagină Google și primești pe e-mail o invitație cu linkul de Meet, din care poți și să anulezi. Dacă nicio oră nu ți se potrivește, scrie-mi și găsim alta.',
+  privacy: 'Ce date se folosesc la programare',
+} : {
+  title: 'Book a call | Vlad Griguta',
+  description: 'Pick a time for a 30-minute call with Vlad Griguta, independent AI consultant in Cluj-Napoca, Romania, in English or Romanian.',
+  h1: 'Pick a time and we talk for 30 minutes.',
+  lede: 'We talk on Google Meet, in English or Romanian. Tell me what you are working on and where it gets stuck, and I will say whether I can help and what I would try first.',
+  cta: 'See the free times', write: 'Or write to me',
+  beforeTitle: 'Before the call',
+  before: [
+    'Say in the form, in a sentence, what it is about, so I can look into it beforehand.',
+    'If you have an assistant or agent that gets things wrong, two or three examples of bad answers help more than a presentation.',
+    'Please keep confidential data out of the form. If I need to see it, we agree on the call how.',
+  ],
+  howTitle: 'How it works',
+  how: 'The calendar opens on a Google page and you get an email invitation with the Meet link, from which you can also cancel. If none of the times suit you, write to me and we will find another.',
+  privacy: 'What data a booking uses',
+};
+---
+<Base title={t.title} description={t.description} lang={lang} alt={callPath(lang === 'ro' ? 'en' : 'ro')}>
+  <main class="service col">
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+    <div class="cta">
+      <a class="btn" href={BOOKING_URL}>{t.cta}</a>
+      <a href={contactPath(lang)}>{t.write}</a>
+    </div>
+    <h2>{t.beforeTitle}</h2>
+    <ul>{t.before.map((x) => <li>{x}</li>)}</ul>
+    <h2>{t.howTitle}</h2>
+    <p>{t.how}</p>
+    <p><a href={privacyPath(lang)}>{t.privacy}</a></p>
+  </main>
+</Base>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, SERVICE_ID, ADDRESS, TOPICS, contactPath } from '../site';
+import { SITE, NAME, EMAIL, LINKEDIN, GITHUB, PERSON_ID, WEBSITE_ID, SERVICE_ID, ADDRESS, TOPICS, contactPath, callPath } from '../site';
 import { services, servicePath } from '../services';
 interface Props { lang: 'en' | 'ro' }
 const { lang } = Astro.props;
@@ -14,6 +14,7 @@ const copy = {
     h1: 'I build and fix AI systems that have to work in production.',
     lede: 'Independent consultant with 7+ years in fintech, mapping, defence and telecoms. I audit RAG systems, put computer vision on phones, and take forecasting models into daily use. Currently taking on new projects.',
     cta: 'Get in touch',
+    call: 'Pick a time for a call',
     photoAlt: 'Portrait of Vlad Griguta',
     previously: 'Previously',
     servicesTitle: 'What I can do for you',
@@ -50,6 +51,7 @@ const copy = {
     h1: 'Construiesc și repar sisteme AI care trebuie să meargă în producție.',
     lede: 'Consultant independent, cu peste 7 ani în fintech, cartografie, apărare și telecom. Auditez sisteme RAG, pun computer vision pe telefoane și duc modele de prognoză în folosința zilnică. Acum preiau proiecte noi.',
     cta: 'Scrie-mi',
+    call: 'Alege o oră pentru o discuție',
     photoAlt: 'Portretul lui Vlad Griguta',
     previously: 'Anterior',
     servicesTitle: 'Cu ce te pot ajuta',
@@ -204,7 +206,7 @@ const schema = [
     <section class="col" id="contact">
       <h2>{copy.contactTitle}</h2>
       <p class="sub big">{copy.contactText}</p>
-      <div class="cta"><a class="btn" href={contactPath(lang)}>{copy.cta}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+      <div class="cta"><a class="btn" href={contactPath(lang)}>{copy.cta}</a><a href={callPath(lang)}>{copy.call}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
     </section>
   </main>
 </Base>
