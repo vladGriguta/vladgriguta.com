@@ -11,6 +11,10 @@ export const privacyPath = (lang: 'en' | 'ro') => (lang === 'ro' ? '/ro/confiden
 // Cloudflare Web Analytics: counts visits without cookies. This id is public by design.
 export const ANALYTICS_TOKEN = '8ec3d164b92f41dda63d73be1c9c01df';
 
+// Google Calendar booking page. The days and hours are set in Google Calendar, not here.
+export const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kESpbV35yiTVcJlr3g-pjkx_zQ0-WQSk3JeFivSsLyNdTgoBibMEYvjCq8xWsGrFVDsgH4XFv';
+export const callPath = (lang: 'en' | 'ro') => (lang === 'ro' ? '/ro/discutie/' : '/call/');
+
 export const contactPath = (lang: 'en' | 'ro') => (lang === 'ro' ? '/ro/contact/' : '/contact/');
 
 // Stable ids so every page's structured data points at the same person and site.
