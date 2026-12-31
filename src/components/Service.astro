@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, PERSON_ID, SERVICE_ID, contactPath } from '../site';
+import { SITE, PERSON_ID, SERVICE_ID, contactPath, callPath } from '../site';
 import { services, servicePath, type Lang } from '../services';
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
@@ -8,8 +8,8 @@ const entry = services.find((s) => s[lang].slug === slug)!;
 const s = entry[lang];
 const other: Lang = lang === 'ro' ? 'en' : 'ro';
 const t = lang === 'ro'
-  ? { cta: 'Scrie-mi', next: 'Spune-mi pe scurt ce ai și ce nu merge. Îți răspund personal și îți spun sincer dacă te pot ajuta.', nextTitle: 'Să vorbim', more: 'Alte servicii', by: 'Vlad Griguta · Consultant AI independent · Cluj-Napoca' }
-  : { cta: 'Get in touch', next: 'Tell me briefly what you have and what is not working. I reply personally and will say honestly whether I can help.', nextTitle: 'Talk to me', more: 'Other services', by: 'Vlad Griguta · Independent AI consultant · Cluj-Napoca' };
+  ? { cta: 'Scrie-mi', call: 'Alege o oră pentru o discuție', next: 'Spune-mi pe scurt ce ai și ce nu merge. Îți răspund personal și îți spun sincer dacă te pot ajuta.', nextTitle: 'Să vorbim', more: 'Alte servicii', by: 'Vlad Griguta · Consultant AI independent · Cluj-Napoca' }
+  : { cta: 'Get in touch', call: 'Pick a time for a call', next: 'Tell me briefly what you have and what is not working. I reply personally and will say honestly whether I can help.', nextTitle: 'Talk to me', more: 'Other services', by: 'Vlad Griguta · Independent AI consultant · Cluj-Napoca' };
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = [{
   '@type': 'Service',
@@ -30,6 +30,7 @@ const schema = [{
     <p class="lede">{s.lede}</p>
     <div class="cta">
       <a class="btn" href={contactPath(lang)}>{t.cta}</a>
+      <a href={callPath(lang)}>{t.call}</a>
       {s.sample && <a href={s.sample.href}>{s.sample.label}</a>}
     </div>
 
@@ -50,7 +51,7 @@ const schema = [{
 
     <h2>{t.nextTitle}</h2>
     <p>{t.next}</p>
-    <div class="cta"><a class="btn" href={contactPath(lang)}>{t.cta}</a></div>
+    <div class="cta"><a class="btn" href={contactPath(lang)}>{t.cta}</a><a href={callPath(lang)}>{t.call}</a></div>
 
     <p class="more"><span class="label">{t.more}</span>
       {services.filter((x) => x !== entry).map((x) => <a href={servicePath(lang, x[lang].slug)}>{x[lang].card.title}</a>)}

@@ -19,6 +19,7 @@ npm run build    # generează ./dist
 - `src/components/Home.astro`: prima pagină (engleză la `/`, română la `/ro/`), cu textele în ambele limbi
 - `src/services.ts`: textele paginilor de servicii, în ambele limbi (`/services/...` și `/ro/servicii/...`)
 - `src/components/Contact.astro`: pagina de contact; vizitele ei arată câți oameni vor să scrie
+- `src/components/Call.astro`: pagina de programare a unei discuții (`/call/` și `/ro/discutie/`). Trimite către pagina de programări din Google Calendar (`BOOKING_URL` în `src/site.ts`); zilele și orele se schimbă în Google Calendar, nu aici
 - `src/layouts/Base.astro`, `src/styles/global.css`, `src/components/Mark.astro`: layout, stil și logo
 - `public/og.png`, `public/favicon.*`, `public/apple-touch-icon.png`, `public/images/vlad.*`: imaginea pentru linkuri distribuite, iconițe, portret
 - `src/site.ts`: datele comune (nume, e-mail de contact, linkuri, oraș), folosite în pagini și în datele structurate
