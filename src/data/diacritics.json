@@ -1,0 +1,21 @@
+{
+  "questions": 1190,
+  "texts": 216,
+  "right": {
+    "plain": {
+      "properly": 631,
+      "old_letters": 496,
+      "no_diacritics": 332
+    },
+    "folded": {
+      "properly": 644,
+      "old_letters": 644,
+      "no_diacritics": 644
+    },
+    "folded_stems": {
+      "properly": 810,
+      "old_letters": 810,
+      "no_diacritics": 810
+    }
+  }
+}
